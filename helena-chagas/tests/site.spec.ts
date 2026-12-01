@@ -475,6 +475,24 @@ test.describe("Helena Chagas Nail Design", () => {
     }
   });
 
+  test("portfólio (celular): degradê do título é leve, cobre pouco da foto e o texto segue legível", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile-390");
+    await page.goto("/");
+    const m = await page.locator("#portfolio ul li button span.absolute").first().evaluate((s) => {
+      const bg = getComputedStyle(s).backgroundImage;
+      const alpha = Number(/\/\s*([0-9.]+)\)\s*0%/.exec(bg)?.[1] ?? "NaN");
+      return { alpha, ratio: s.getBoundingClientRect().height / s.parentElement!.getBoundingClientRect().height };
+    });
+    expect(m.alpha, "opacidade inicial do degradê").toBeLessThanOrEqual(0.8);
+    expect(m.ratio, "parte da foto coberta").toBeLessThanOrEqual(0.45);
+    // pior caso: foto branca sob o degradê (#4a2b1d) com texto creme (#f8efe0)
+    const lin = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    const L = (rgb: number[]) => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+    const base = [74, 43, 29].map((c) => c * m.alpha + 255 * (1 - m.alpha));
+    const ratio = (L([248, 239, 224]) + 0.05) / (L(base) + 0.05);
+    expect(ratio, "contraste do título").toBeGreaterThanOrEqual(4.5);
+  });
+
   test("desktop: botão do Contato continua à esquerda", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-1440");
     await page.goto("/");

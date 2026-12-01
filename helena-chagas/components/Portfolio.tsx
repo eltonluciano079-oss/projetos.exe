@@ -115,7 +115,7 @@ export default function Portfolio() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[900ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.04]"
                 />
-                <span className="absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-brown-deep/90 to-transparent p-4 pt-14 text-cream opacity-100 transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                <span className="absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-brown-deep/75 to-transparent p-4 pt-8 text-cream opacity-100 transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
                   <span className="font-display text-xl leading-none">{p.title}</span>
                 </span>
               </button>
