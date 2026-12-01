@@ -1,5 +1,4 @@
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/gilda-display/400.css";
 @import "@fontsource-variable/montserrat/index.css";
 @import "@fontsource/allura/400.css";
 @import "tailwindcss";
@@ -33,7 +32,7 @@
   --color-brown: var(--c-brown);
   --color-brown-deep: var(--c-brown-deep);
   --color-ink-soft: var(--c-ink-soft);
-  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Gilda Display", "Times New Roman", serif;
   --font-sans: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
   --font-script: "Allura", cursive;
 }
@@ -67,11 +66,11 @@ body {
 h1,
 h2,
 h3 {
-  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-family: "Gilda Display", "Times New Roman", serif;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   text-wrap: balance;
-  line-height: 1.04;
+  line-height: 1.12;
 }
 
 p {
@@ -167,11 +166,11 @@ a {
 }
 
 .display-xl {
-  font-size: clamp(2.9rem, 6.6vw, 5.25rem);
-  line-height: 1;
+  font-size: clamp(2.6rem, 5.6vw, 4.75rem);
+  line-height: 1.06;
 }
 .display-lg {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
 }
 
 .script {

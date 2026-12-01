@@ -408,13 +408,13 @@ export default function Booking() {
                 <div className="mt-6 flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    className="btn btn-ghost"
+                    className="btn btn-ghost !px-5"
                     onClick={() => goto(Math.max(0, step - 1) as Step)}
                     disabled={step === 0}
                   >
                     Voltar
                   </button>
-                  <button type="submit" className="btn btn-primary">
+                  <button type="submit" className="btn btn-primary !px-5">
                     {step === 4 ? "Confirmar agendamento" : "Continuar"}
                     <Arrow className="h-4 w-4" />
                   </button>

@@ -13,7 +13,7 @@ export default function Services() {
           {siteConfig.services.map((s) => (
             <li key={s.id} className="flex flex-col items-center text-center">
               <span aria-hidden="true" className="block h-[2px] w-10 bg-copper-deep" />
-              <h3 className="mt-6 font-display text-[1.75rem] leading-tight">{s.name}</h3>
+              <h3 className="mt-6 flex font-display text-[1.5rem] leading-tight sm:min-h-[2.4em] sm:items-center">{s.name}</h3>
               <p className="mt-3 max-w-[30ch] flex-1 text-[0.95rem] text-ink-soft">{s.description}</p>
               <p className="mt-4 text-[0.8125rem] font-semibold tracking-wide">
                 {formatPrice(s.priceFrom)}

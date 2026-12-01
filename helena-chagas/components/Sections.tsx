@@ -66,7 +66,7 @@ export function Experience() {
           {VALUES.map((v) => (
             <li key={v.title} className="text-center">
               <span aria-hidden="true" className="mx-auto block h-[2px] w-10 bg-copper-deep" />
-              <h3 className="mt-5 font-display text-[1.75rem]">{v.title}</h3>
+              <h3 className="mt-5 font-display text-[1.5rem]">{v.title}</h3>
               <p className="mx-auto mt-2 max-w-[28ch] text-[0.95rem] text-ink-soft">{v.text}</p>
             </li>
           ))}
@@ -158,9 +158,9 @@ export function Contact() {
 
         <dl className="lg:col-span-7" data-stagger>
           {rows.map(([k, v]) => (
-            <div key={k} className="grid gap-1 border-t border-brown/25 py-5 last:border-b sm:grid-cols-[220px_1fr] sm:gap-6">
+            <div key={k} className="grid gap-1 border-t border-brown/25 py-5 last:border-b sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6">
               <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">{k}</dt>
-              <dd className={`font-display text-2xl ${v ? "" : "text-ink-soft"}`}>{v ?? pending}</dd>
+              <dd className={`font-display text-2xl [overflow-wrap:anywhere] ${v ? "" : "text-ink-soft"}`}>{v ?? pending}</dd>
             </div>
           ))}
         </dl>
