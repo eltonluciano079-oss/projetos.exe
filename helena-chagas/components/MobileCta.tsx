@@ -13,7 +13,11 @@ export default function MobileCta() {
     if (!hero || !book) return;
     let heroOut = false;
     let inBook = false;
-    const update = () => setShow(heroOut && !inBook);
+    const update = () => {
+      const on = heroOut && !inBook;
+      setShow(on);
+      document.documentElement.style.scrollPaddingBottom = on ? "96px" : "";
+    };
     const a = new IntersectionObserver(([e]) => {
       heroOut = !e.isIntersecting;
       update();
@@ -25,6 +29,7 @@ export default function MobileCta() {
     a.observe(hero);
     b.observe(book);
     return () => {
+      document.documentElement.style.scrollPaddingBottom = "";
       a.disconnect();
       b.disconnect();
     };

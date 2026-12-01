@@ -115,7 +115,12 @@ export default function Booking() {
   const next = () => {
     if (step === 3) setTouched(true);
     if (!canNext) {
-      setHint(HINTS[step]);
+      if (step === 3) {
+        const firstBad = errors.name ? "b-name" : errors.phone ? "b-phone" : "b-consent";
+        requestAnimationFrame(() => document.getElementById(firstBad)?.focus());
+      } else {
+        setHint(HINTS[step]);
+      }
       return;
     }
     if (step === 4) return setDone(true);
@@ -198,9 +203,9 @@ export default function Booking() {
                       <WhatsAppIcon className="h-5 w-5" /> Enviar pelo WhatsApp
                     </a>
                   ) : (
-                    <span className="btn btn-primary" aria-disabled="true" role="link">
+                    <button type="button" className="btn btn-primary" disabled>
                       <WhatsAppIcon className="h-5 w-5" /> Enviar pelo WhatsApp
-                    </span>
+                    </button>
                   )}
                   <button type="button" className="btn btn-ghost" onClick={reset}>
                     Novo agendamento
@@ -330,13 +335,14 @@ export default function Booking() {
                         <label htmlFor="b-name" className="text-sm font-semibold">Nome</label>
                         <input
                           id="b-name"
+                          name="name"
                           autoComplete="name"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           aria-invalid={touched && !!errors.name}
                           aria-describedby={touched && errors.name ? "e-name" : undefined}
                           className="mt-2 min-h-[52px] w-full rounded-xl border border-brown/40 bg-white px-4 focus:border-brown"
-                          placeholder="Como podemos te chamar?"
+                          placeholder="Maria Silva…"
                         />
                         {touched && errors.name && <p id="e-name" className="mt-2 text-sm font-semibold text-[#8a2f1c]">{errors.name}</p>}
                       </div>
@@ -344,6 +350,7 @@ export default function Booking() {
                         <label htmlFor="b-phone" className="text-sm font-semibold">WhatsApp</label>
                         <input
                           id="b-phone"
+                          name="phone"
                           type="tel"
                           inputMode="numeric"
                           autoComplete="tel-national"
@@ -352,13 +359,15 @@ export default function Booking() {
                           aria-invalid={touched && !!errors.phone}
                           aria-describedby={touched && errors.phone ? "e-phone" : undefined}
                           className="mt-2 min-h-[52px] w-full rounded-xl border border-brown/40 bg-white px-4 focus:border-brown"
-                          placeholder="(11) 91234-5678"
+                          placeholder="(11) 91234-5678…"
                         />
                         {touched && errors.phone && <p id="e-phone" className="mt-2 text-sm font-semibold text-[#8a2f1c]">{errors.phone}</p>}
                       </div>
                       <div>
                         <label className="flex cursor-pointer items-start gap-3 text-sm">
                           <input
+                            id="b-consent"
+                            name="consent"
                             type="checkbox"
                             checked={consent}
                             onChange={(e) => setConsent(e.target.checked)}

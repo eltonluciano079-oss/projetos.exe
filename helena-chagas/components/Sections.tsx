@@ -146,10 +146,10 @@ export function Contact() {
               </a>
             ) : (
               <>
-                <span className="btn btn-primary" aria-disabled="true" role="link">
+                <button type="button" className="btn btn-primary" disabled>
                   <WhatsAppIcon className="h-5 w-5" />
                   Falar no WhatsApp
-                </span>
+                </button>
                 <p className="mt-3 text-sm text-ink-soft">O botão será ativado quando o número for confirmado.</p>
               </>
             )}
@@ -189,7 +189,7 @@ export function Footer() {
       <div className="wrap mt-10 border-t border-brown/20 pt-6 text-sm text-ink-soft">
         {demo && (
           <p>
-            Projeto demonstrativo: {brand.name} é uma marca fictícia. Imagens ilustrativas, geradas
+            Projeto demonstrativo: <span translate="no">{brand.name}</span> é uma marca fictícia. Imagens ilustrativas, geradas
             por IA ou de bancos de imagens gratuitos. Preços, horários e contatos ainda não foram
             definidos.
           </p>

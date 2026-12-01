@@ -11,6 +11,22 @@ export default function Portfolio() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
 
+  // O filtro vive na URL (?estilo=natural): dá para compartilhar e voltar para ele.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("estilo");
+    // Lido só no cliente depois da hidratação, para não divergir do HTML do servidor.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (q && portfolioFilters.some((f) => f.id === q)) setFilter(q);
+  }, [portfolioFilters]);
+
+  const chooseFilter = (id: string) => {
+    setFilter(id);
+    const url = new URL(window.location.href);
+    if (id === "todos") url.searchParams.delete("estilo");
+    else url.searchParams.set("estilo", id);
+    window.history.replaceState(null, "", url);
+  };
+
   const items = useMemo(
     () => (filter === "todos" ? portfolio : portfolio.filter((p) => (p.tags as readonly string[]).includes(filter))),
     [filter, portfolio],
@@ -61,7 +77,7 @@ export default function Portfolio() {
                 key={f.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setFilter(f.id)}
+                onClick={() => chooseFilter(f.id)}
                 className={`inline-flex min-h-11 items-center rounded-xl border px-4 text-[0.8125rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 ${
                   on
                     ? "border-copper-deep bg-copper-deep text-white"
@@ -113,7 +129,7 @@ export default function Portfolio() {
         aria-label={current?.title ?? "Imagem ampliada"}
         onClose={() => setActive(null)}
         onClick={(e) => e.target === dialogRef.current && close()}
-        className="m-auto max-h-[92svh] w-[min(94vw,880px)] overflow-hidden rounded-[22px] bg-white p-0 text-brown shadow-2xl"
+        className="m-auto max-h-[92svh] overscroll-contain w-[min(94vw,880px)] overflow-hidden rounded-[22px] bg-white p-0 text-brown shadow-2xl"
       >
         {current && (
           <div className="flex max-h-[92svh] flex-col md:flex-row">

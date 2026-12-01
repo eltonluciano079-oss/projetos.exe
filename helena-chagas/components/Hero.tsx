@@ -47,11 +47,10 @@ function LogoVideo() {
       <video
         ref={ref}
         className="block aspect-video w-full object-cover"
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         poster={hero.poster}
         aria-hidden="true"
       >
@@ -99,7 +98,7 @@ export default function Hero() {
             </div>
             {siteConfig.demo && (
               <p className="rise mt-8 text-sm text-ink-soft" style={{ ["--d" as string]: "0.55s" }}>
-                Projeto demonstrativo de {brand.short}: marca e imagens ilustrativas.
+                Projeto demonstrativo de <span translate="no">{brand.short}</span>: marca e imagens ilustrativas.
               </p>
             )}
           </div>

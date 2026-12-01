@@ -165,6 +165,31 @@ test.describe("Helena Chagas Nail Design", () => {
     await expect(page.locator("#agendar")).toContainText("foi reservado");
   });
 
+  test("portfólio: filtro vai para a URL e volta ao abrir o link", async ({ page }) => {
+    await page.goto("/");
+    await reveal(page, "#portfolio ul[aria-live]");
+    await page.getByRole("button", { name: "Natural", exact: true }).click();
+    await expect(page).toHaveURL(/estilo=natural/);
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Natural", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#portfolio ul[aria-live] li")).toHaveCount(2);
+  });
+
+  test("agendamento: erro no passo 3 leva o foco ao primeiro campo inválido", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#agendar").scrollIntoViewIfNeeded();
+    await page.getByRole("radio", { name: /Esmaltação tradicional/ }).check({ force: true });
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await page.getByRole("radio", { name: /Primeira disponível/ }).check({ force: true });
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await page.locator('input[name="day"]').first().check({ force: true });
+    await page.locator('input[name="time"]').first().check({ force: true });
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await expect(page.locator("#b-name")).toBeFocused();
+    await expect(page.locator('input[name="name"]')).toHaveCount(1);
+  });
+
   test("agendamento: clicar num serviço pré-seleciona o procedimento", async ({ page }) => {
     await page.goto("/");
     await reveal(page, "#servicos ul");

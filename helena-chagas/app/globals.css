@@ -124,6 +124,18 @@ input::placeholder {
   opacity: 0.9;
 }
 
+a,
+button,
+input,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+html {
+  -webkit-tap-highlight-color: rgb(156 98 71 / 0.18);
+}
+
 a {
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
@@ -289,6 +301,10 @@ details[open] .faq-icon {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+dialog {
+  overscroll-behavior: contain;
 }
 
 dialog::backdrop {

@@ -48,7 +48,7 @@ export default function Header() {
           </button>
         </div>
 
-        <a href="#topo" aria-label={`${brand.name}, início`} className="flex items-center justify-center">
+        <a href="#topo" translate="no" aria-label={`${brand.name}, início`} className="flex items-center justify-center">
           <Image
             src={brand.logo.src}
             alt={brand.name}
