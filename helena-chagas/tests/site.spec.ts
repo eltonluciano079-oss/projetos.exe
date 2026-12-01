@@ -197,8 +197,9 @@ test.describe("Helena Chagas Nail Design", () => {
     await next.click();
 
     // honestidade: sem backend, nada é "reservado"
-    await expect(page.locator("#agendar")).toContainText("nenhum horário");
-    await expect(page.locator("#agendar")).toContainText("foi reservado");
+    await expect(page.locator("#agendar")).toContainText("nenhum horário foi reservado");
+    await expect(page.locator("#agendar")).not.toContainText("Google Agenda");
+    await expect(page.locator("#agendar")).not.toContainText("próxima fase", { timeout: 500 });
   });
 
   test("portfólio: filtro vai para a URL e volta ao abrir o link", async ({ page }) => {

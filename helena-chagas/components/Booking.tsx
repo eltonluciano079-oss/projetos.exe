@@ -189,9 +189,7 @@ export default function Booking() {
                 </div>
                 <h3 className="mt-5 font-display text-4xl">Resumo pronto, {name.trim().split(" ")[0]}.</h3>
                 <p className="mt-4 max-w-[52ch] text-ink-soft">
-                  Esta é uma demonstração: ainda não há agenda real conectada, então nenhum horário
-                  foi reservado. A reserva, a confirmação por WhatsApp e a sincronia com o Google
-                  Agenda entram na próxima fase.
+                  Esta é uma demonstração: nenhum horário foi reservado.
                 </p>
                 <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                   {summary.map(([k, v]) => (
