@@ -40,7 +40,7 @@ export function Studio() {
               </li>
             ))}
           </ul>
-          <a href="#agendar" className="btn btn-primary mt-10">
+          <a href="#agendar" className="btn btn-primary mx-auto mt-10 flex w-fit lg:mx-0 lg:inline-flex">
             Agendar meu horário
           </a>
           <LogoCard className="mt-12 max-w-[480px]" />
@@ -137,13 +137,13 @@ export function Contact() {
     <section id="contato" className="section bg-cream">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5" data-reveal>
-          <div className="mb-6 flex items-end" aria-hidden="true">
+          <div className="mb-6 flex items-end justify-center lg:justify-start" aria-hidden="true">
             <Sprig className="h-20 w-40 text-copper/70" />
             <Sprig className="-ml-6 h-20 w-40 -scale-x-100 text-copper/70" />
           </div>
           <h2 className="display-lg text-center lg:text-left">Vamos conversar?</h2>
-          <p className="mt-6 max-w-[36ch] text-ink-soft">Tire dúvidas ou combine um horário direto com o studio.</p>
-          <div className="mt-8">
+          <p className="mx-auto mt-6 max-w-[36ch] text-center text-ink-soft lg:mx-0 lg:text-left">Tire dúvidas ou combine um horário direto com o studio.</p>
+          <div className="mt-8 flex flex-col items-center lg:items-start">
             {waHref ? (
               <a href={waHref} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="h-5 w-5" />
@@ -155,7 +155,7 @@ export function Contact() {
                   <WhatsAppIcon className="h-5 w-5" />
                   Falar no WhatsApp
                 </button>
-                <p className="mt-3 text-sm text-ink-soft">Demonstração: o botão não abre conversa real.</p>
+                <p className="mt-3 text-center text-sm text-ink-soft lg:text-left">Demonstração: o botão não abre conversa real.</p>
               </>
             )}
           </div>

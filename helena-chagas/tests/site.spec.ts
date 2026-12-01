@@ -357,6 +357,42 @@ test.describe("Helena Chagas Nail Design", () => {
     expect(Math.abs(r.center - r.vw / 2)).toBeLessThanOrEqual(2);
   });
 
+  test("celular: botões do Studio e do Contato centralizados, bloco do Contato no mesmo eixo", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile-390");
+    await page.goto("/");
+    const centers = async (sel: string) =>
+      page.locator(sel).first().evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { c: r.left + r.width / 2, vw: document.documentElement.clientWidth };
+      });
+    for (const sel of [
+      "#studio a.btn-primary",
+      "#contato .btn-primary",
+      "#contato .btn-primary + p",
+      "#contato p.text-ink-soft",
+    ]) {
+      const m = await centers(sel);
+      expect(Math.abs(m.c - m.vw / 2), sel).toBeLessThanOrEqual(2);
+    }
+    const sprigs = await page.locator("#contato svg.sprig").evaluateAll((els) => {
+      const a = els[0].getBoundingClientRect();
+      const b = els[1].getBoundingClientRect();
+      return { c: (a.left + b.right) / 2, vw: document.documentElement.clientWidth };
+    });
+    expect(Math.abs(sprigs.c - sprigs.vw / 2), "ramos").toBeLessThanOrEqual(4);
+  });
+
+  test("desktop: botão do Contato continua à esquerda", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop-1440");
+    await page.goto("/");
+    const r = await page.locator("#contato .btn-primary").first().evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      const h = document.querySelector("#contato h2")!.getBoundingClientRect();
+      return { bl: b.left, hl: h.left };
+    });
+    expect(Math.abs(r.bl - r.hl)).toBeLessThanOrEqual(1);
+  });
+
   test("dados de demonstração em números, marcados como exemplo", async ({ page }) => {
     await page.goto("/");
     const serv = page.locator("#servicos");
