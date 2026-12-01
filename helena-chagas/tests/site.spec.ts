@@ -143,8 +143,19 @@ test.describe("Helena Chagas Nail Design", () => {
     await page.goto("/");
     await reveal(page, "#agendar form");
     const next = page.getByRole("button", { name: /Continuar|Confirmar agendamento/ });
+    const buttonsInside = async (label: string) => {
+      const m = await page.locator("#agendar form").evaluate((f) => {
+        const box = f.getBoundingClientRect();
+        return [...f.querySelectorAll("button[type=button], button[type=submit]")].map((b) => {
+          const r = b.getBoundingClientRect();
+          return { t: (b.textContent || "").trim(), over: Math.max(r.right - box.right, box.left - r.left) };
+        });
+      });
+      for (const b of m) expect(b.over, `${label}: "${b.t}" passa da borda do cartão`).toBeLessThanOrEqual(0.5);
+    };
 
     // sem escolher nada, não avança e explica o motivo
+    await buttonsInside("passo 1");
     await next.click();
     await expect(page.getByText("Passo 1 de 5")).toBeVisible();
     await expect(page.locator("#agendar").getByRole("alert")).toContainText("Escolha um procedimento");
@@ -179,6 +190,7 @@ test.describe("Helena Chagas Nail Design", () => {
     await next.click();
 
     await expect(page.getByText("Passo 5 de 5")).toBeVisible();
+    await buttonsInside("passo 5");
     await expect(page.locator("#agendar")).toContainText("Maria Souza");
     await expect(page.locator("#agendar")).toContainText("(11) 91234-5678");
     await page.screenshot({ path: `evidence/${info.project.name}-agendamento-revisao.png` });
