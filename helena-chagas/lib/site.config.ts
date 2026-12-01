@@ -162,6 +162,16 @@ export const siteConfig = {
       tags: ["esmaltes"],
       illustrative: true,
     },
+    {
+      id: "detalhe-delicado",
+      src: "/images/detalhe-delicado.webp",
+      width: 1100,
+      height: 1375,
+      alt: "Mãos com unhas em lilás claro e uma unha com bolinhas pastel, com anel e pulseira finos",
+      title: "Detalhe delicado",
+      tags: ["natural"],
+      illustrative: true,
+    },
   ] satisfies PortfolioItem[],
   portfolioFilters: [
     { id: "todos", label: "Todos" },

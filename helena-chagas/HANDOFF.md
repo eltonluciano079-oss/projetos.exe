@@ -41,3 +41,4 @@ Você é o agente **Picasso** (landing pages). Responda em português do Brasil,
 ## Créditos das fotos (Pexels, licença livre)
 - `nude-perolas.webp`: Elena Sher, https://www.pexels.com/photo/elegant-close-up-of-hand-with-manicure-and-pearl-details-34941685/
 - `rosado-delicado.webp`: cottonbro studio, https://www.pexels.com/photo/photo-of-a-woman-s-hands-6941115/ (recorte 4:5)
+- `detalhe-delicado.webp`: Mikhail Nilov, https://www.pexels.com/photo/close-up-of-two-touching-hands-7780677/ (recorte 4:5)

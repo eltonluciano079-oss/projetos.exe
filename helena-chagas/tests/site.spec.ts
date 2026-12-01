@@ -101,11 +101,11 @@ test.describe("Helena Chagas Nail Design", () => {
     await page.goto("/");
     const list = page.locator("#portfolio ul[aria-live]");
     await reveal(page, "#portfolio ul[aria-live]");
-    await expect(list.locator("li")).toHaveCount(5);
+    await expect(list.locator("li")).toHaveCount(6);
     await page.getByRole("button", { name: "Natural", exact: true }).click();
-    await expect(list.locator("li")).toHaveCount(1);
+    await expect(list.locator("li")).toHaveCount(2);
     await page.getByRole("button", { name: "Todos", exact: true }).click();
-    await expect(list.locator("li")).toHaveCount(5);
+    await expect(list.locator("li")).toHaveCount(6);
     await list.locator("li button").first().click();
     const dlg = page.getByRole("dialog");
     await expect(dlg).toBeVisible();
