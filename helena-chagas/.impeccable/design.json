@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T19:48:54Z",
+  "title": "Design System: Helena Chagas Nail Design",
+  "extensions": {
+    "colorMeta": {
+      "white": {
+        "role": "neutral",
+        "displayName": "Branco Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "#f8efe0",
+        "tonalRamp": [
+          "#352a18",
+          "#684a17",
+          "#926721",
+          "#bb852a",
+          "#d9a959",
+          "#e5c38b",
+          "#f0ddbc",
+          "#f7f3ed"
+        ]
+      },
+      "cream-deep": {
+        "role": "neutral",
+        "displayName": "Creme Profundo",
+        "canonical": "#f1e2cd",
+        "tonalRamp": [
+          "#332819",
+          "#64461c",
+          "#8b6227",
+          "#b37e32",
+          "#d2a360",
+          "#e0be8f",
+          "#eddabf",
+          "#f7f3ee"
+        ]
+      },
+      "blush": {
+        "role": "neutral",
+        "displayName": "Blush",
+        "canonical": "#fbf1eb",
+        "tonalRamp": [
+          "#362217",
+          "#6a3515",
+          "#954a1e",
+          "#bf6026",
+          "#dd8855",
+          "#e7ac88",
+          "#f1cfbb",
+          "#f7f1ed"
+        ]
+      },
+      "nude": {
+        "role": "neutral",
+        "displayName": "Nude",
+        "canonical": "#e6c5ad",
+        "tonalRamp": [
+          "#32241a",
+          "#623a1e",
+          "#89522a",
+          "#b06936",
+          "#cf9063",
+          "#deb292",
+          "#ecd3c0",
+          "#f6f2ee"
+        ]
+      },
+      "rose": {
+        "role": "neutral",
+        "displayName": "Rosé",
+        "canonical": "#ca998c",
+        "tonalRamp": [
+          "#2f211e",
+          "#573228",
+          "#7a4638",
+          "#9d5a48",
+          "#bf8373",
+          "#d2a89d",
+          "#e5cdc7",
+          "#f5f1ef"
+        ]
+      },
+      "copper": {
+        "role": "secondary",
+        "displayName": "Cobre",
+        "canonical": "#b47859",
+        "tonalRamp": [
+          "#2f231e",
+          "#583828",
+          "#7b4f38",
+          "#9e6547",
+          "#c08d72",
+          "#d3af9d",
+          "#e6d1c7",
+          "#f5f1ef"
+        ]
+      },
+      "copper-deep": {
+        "role": "primary",
+        "displayName": "Cobre Profundo",
+        "canonical": "#9c6247",
+        "tonalRamp": [
+          "#2f231e",
+          "#583728",
+          "#7b4d38",
+          "#9e6348",
+          "#bf8b73",
+          "#d2ae9d",
+          "#e5d1c7",
+          "#f5f1ef"
+        ]
+      },
+      "brown": {
+        "role": "neutral",
+        "displayName": "Marrom",
+        "canonical": "#633b29",
+        "tonalRamp": [
+          "#30231d",
+          "#5a3625",
+          "#7e4b34",
+          "#a26143",
+          "#c3896f",
+          "#d5ac9a",
+          "#e7d0c5",
+          "#f5f1ef"
+        ]
+      },
+      "brown-deep": {
+        "role": "neutral",
+        "displayName": "Marrom Profundo",
+        "canonical": "#4a2b1d",
+        "tonalRamp": [
+          "#30221c",
+          "#5c3524",
+          "#804b32",
+          "#a56041",
+          "#c6886c",
+          "#d7ac98",
+          "#e8cfc4",
+          "#f6f1ef"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Marrom Suave",
+        "canonical": "#684433",
+        "tonalRamp": [
+          "#2e231e",
+          "#56382a",
+          "#784e3b",
+          "#9a654c",
+          "#bc8c76",
+          "#d0af9f",
+          "#e4d1c8",
+          "#f5f1f0"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Vermelho Terra",
+        "canonical": "#8a2f1c",
+        "tonalRamp": [
+          "#351c17",
+          "#6a2416",
+          "#94331e",
+          "#bf4127",
+          "#dd6d55",
+          "#e79988",
+          "#f1c5bb",
+          "#f7efed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título do hero."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nome de serviço e valores."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navegação, filtros e rótulos."
+      },
+      "script": {
+        "displayName": "Script",
+        "purpose": "Duas palavras do hero."
+      }
+    },
+    "shadows": [
+      {
+        "name": "botao-repouso",
+        "value": "0 6px 16px -8px rgb(156 98 71 / 0.6)",
+        "purpose": "Botão primário em repouso."
+      },
+      {
+        "name": "botao-hover",
+        "value": "0 12px 22px -10px rgb(99 59 41 / 0.6)",
+        "purpose": "Botão primário em hover."
+      },
+      {
+        "name": "cartao-destaque",
+        "value": "0 24px 50px -28px rgb(99 59 41 / 0.4)",
+        "purpose": "Cartão do vídeo e painel de agendamento."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Botões, revelação ao rolar e entrada do hero."
+      },
+      {
+        "name": "reveal",
+        "value": "1s",
+        "purpose": "Duração da revelação e da entrada do hero; desligadas com prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal da vista (Agendar meu horário).",
+      "html": "<button class=\"ds-btn-primary\">Agendar meu horário</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.75rem;border:1.5px solid transparent;border-radius:14px;background:#9c6247;color:#fff;font:600 .9375rem Montserrat,system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 6px 16px -8px rgb(156 98 71/.6);cursor:pointer;transition:background-color .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#633b29;transform:translateY(-2px);box-shadow:0 12px 22px -10px rgb(99 59 41/.6)}.ds-btn-primary:focus-visible{outline:2px solid #633b29;outline-offset:3px}"
+    },
+    {
+      "name": "Botão ghost",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ação secundária (Conheça nosso trabalho).",
+      "html": "<button class=\"ds-btn-ghost\">Conheça nosso trabalho</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.75rem;border:1.5px solid #633b29;border-radius:14px;background:transparent;color:#633b29;font:600 .9375rem Montserrat,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;transition:background-color .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost:hover{background:#fbf1eb;transform:translateY(-2px)}.ds-btn-ghost:focus-visible{outline:2px solid #633b29;outline-offset:3px}"
+    },
+    {
+      "name": "Filtro do portfólio",
+      "kind": "chip",
+      "refersTo": "button-ghost",
+      "description": "Chip de filtro, selecionado em cobre profundo.",
+      "html": "<button class=\"ds-chip\">Natural</button> <button class=\"ds-chip ds-chip-on\">Todos</button>",
+      "css": ".ds-chip{min-height:44px;padding:0 1rem;border:1px solid rgb(99 59 41/.35);border-radius:12px;background:transparent;color:#633b29;font:600 .8125rem Montserrat,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .3s}.ds-chip:hover{border-color:#633b29;background:#fbf1eb}.ds-chip-on{background:#9c6247;border-color:#9c6247;color:#fff}.ds-chip:focus-visible{outline:2px solid #633b29;outline-offset:3px}"
+    },
+    {
+      "name": "Opção do agendamento",
+      "kind": "custom",
+      "refersTo": "choice-tile",
+      "description": "Linha de escolha (procedimento, profissional, dia).",
+      "html": "<label class=\"ds-tile\"><span class=\"ds-tile-name\">Esmaltação tradicional</span><span class=\"ds-tile-meta\">A partir de R$ 60,00 · 1h</span></label>",
+      "css": ".ds-tile{display:block;min-height:56px;padding:12px 16px;border:1px solid rgb(99 59 41/.3);border-radius:16px;background:#fff;color:#633b29;cursor:pointer;transition:border-color .3s}.ds-tile:hover{border-color:#633b29}.ds-tile-name{display:block;font:400 1.25rem 'Gilda Display',serif}.ds-tile-meta{display:block;font:400 .8rem Montserrat,system-ui,sans-serif;opacity:.85}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo do passo 'Seus dados'.",
+      "html": "<input class=\"ds-input\" placeholder=\"Maria Silva…\">",
+      "css": ".ds-input{min-height:52px;width:260px;padding:0 16px;border:1px solid rgb(99 59 41/.4);border-radius:12px;background:#fff;color:#633b29;font:400 1.0625rem Montserrat,system-ui,sans-serif}.ds-input:focus-visible{outline:2px solid #633b29;outline-offset:2px;border-color:#633b29}"
+    },
+    {
+      "name": "Coluna de serviço",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Serviço com nome, descrição, preço de exemplo e link Agendar.",
+      "html": "<div class=\"ds-svc\"><span class=\"ds-svc-line\"></span><h3>Alongamento</h3><p>Formatos amendoado, bailarina e outros.</p><b>A partir de R$ 150,00<br>2h30</b></div>",
+      "css": ".ds-svc{display:flex;flex-direction:column;align-items:center;text-align:center;width:260px;color:#633b29;font-family:Montserrat,system-ui,sans-serif}.ds-svc-line{width:40px;height:2px;background:#9c6247}.ds-svc h3{margin:24px 0 0;font:400 1.5rem 'Gilda Display',serif}.ds-svc p{margin:12px 0 0;font-size:.95rem;color:#684433}.ds-svc b{margin-top:16px;font-size:.8125rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Studio de Luz Suave",
+    "overview": "Um studio de unhas claro e fotográfico. A página é branco como papel, com faixas de creme e blush como luz de janela, e as unhas são as protagonistas: fotos grandes, arejadas, com fundos claros. O texto fala baixo, o cobre aparece só onde há ação, e a marca (logo em movimento, ramo botânico) assina sem competir com as fotos.\n\nO tom é acolhedor e sofisticado sem ostentação: serifa fina de beleza nos títulos, sans geométrica limpa no texto, e um único toque de script em duas palavras que ecoa a logo. Nada de campos de cor escuros em tela cheia, e nada de cartões iguais empilhados como estrutura da página.",
+    "keyCharacteristics": [
+      "Branco como base; creme e blush só como faixas e molduras.",
+      "Fotos claras e arejadas, nunca escuras; toda imagem ilustrativa é marcada como tal.",
+      "Um botão forte por vista, em cobre profundo.",
+      "Títulos em serifa fina (Gilda Display); script só em \"seu momento.\".",
+      "Marca fictícia: o aviso de demonstração permanece visível."
+    ],
+    "rules": [
+      {
+        "name": "The One Copper Rule",
+        "body": "O cobre profundo aparece em uma ação principal por vista. Sua raridade é o que faz o botão ser encontrado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Photo Rule",
+        "body": "Fotos usadas no site têm fundo claro e tom quente ou rosado. Foto escura ou de terceiros com marca d'água ou crédito de autor não entra.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Script Rule",
+        "body": "O script Allura aparece em duas palavras do hero e em nenhum outro lugar.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Heading Rule",
+        "body": "Títulos e textos curtos usam `text-wrap: balance`; corpo usa `pretty`. Não deixar palavra solta na última linha.",
+        "section": "typography"
+      },
+      {
+        "name": "The Same Shadow Rule",
+        "body": "Um só tipo de sombra para cartões grandes. Não misturar sombras de força diferente.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar fotos de fundo claro e tom quente, com `alt` descritivo e dimensões explícitas.",
+      "Do usar cobre profundo (#9c6247) só na ação principal da vista.",
+      "Do manter títulos em Gilda Display com `text-wrap: balance`.",
+      "Do marcar toda imagem e dado de exemplo como ilustrativo.",
+      "Do respeitar `prefers-reduced-motion`: vídeo pausado e revelações desligadas."
+    ],
+    "donts": [
+      "Don't usar fundos escuros em tela cheia nem fotos escuras.",
+      "Don't empilhar cartões iguais como estrutura da página.",
+      "Don't usar o script Allura fora de \"seu momento.\".",
+      "Don't colocar eyebrow, numeração de seção ou texto em gradiente.",
+      "Don't usar contato real: telefone, e-mail e Instagram de exemplo são fictícios."
+    ]
+  }
+}
