@@ -175,6 +175,25 @@ test.describe("Helena Chagas Nail Design", () => {
     await expect(page.locator("#portfolio ul[aria-live] li")).toHaveCount(2);
   });
 
+  test("agendamento: aviso aparece sem escolha e some ao escolher", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#agendar").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await expect(page.locator('#agendar [role="alert"]')).toContainText("Escolha um procedimento");
+    await page.getByRole("radio", { name: /Esmaltação tradicional/ }).check({ force: true });
+    await expect(page.locator('#agendar [role="alert"]')).toHaveCount(0);
+  });
+
+  test("agendamento: os 14 dias aparecem depois da hidratação", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#agendar").scrollIntoViewIfNeeded();
+    await page.getByRole("radio", { name: /Esmaltação tradicional/ }).check({ force: true });
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await page.getByRole("radio", { name: /Primeira disponível/ }).check({ force: true });
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await expect(page.locator('input[name="day"]')).toHaveCount(14);
+  });
+
   test("agendamento: erro no passo 3 leva o foco ao primeiro campo inválido", async ({ page }) => {
     await page.goto("/");
     await page.locator("#agendar").scrollIntoViewIfNeeded();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { siteConfig, formatDuration, formatPrice } from "@/lib/site.config";
 import { Arrow, Check, WhatsAppIcon } from "./icons";
 
@@ -45,6 +45,12 @@ function buildDays(): Day[] {
   return out;
 }
 
+const NO_DAYS: Day[] = [];
+let clientDays: Day[] | null = null;
+const subscribeNever = () => () => {};
+const getClientDays = () => (clientDays ??= buildDays());
+const getServerDays = () => NO_DAYS;
+
 export default function Booking() {
   const { services, professionals, contact } = siteConfig;
   const [step, setStep] = useState<Step>(0);
@@ -57,13 +63,11 @@ export default function Booking() {
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [hint, setHint] = useState("");
-  const [days, setDays] = useState<Day[]>([]);
+  const [hintState, setHintState] = useState<{ text: string; sel: string }>({ text: "", sel: "" });
+  // Os dias dependem da data de hoje: o servidor renderiza vazio e o cliente preenche.
+  const days = useSyncExternalStore(subscribeNever, getClientDays, getServerDays);
   const panelRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => setDays(buildDays()), []);
-  useEffect(() => setHint(""), [serviceId, proId, dayIso, time]);
 
   // Clique em um serviço da lista pré-seleciona o procedimento.
   useEffect(() => {
@@ -79,8 +83,9 @@ export default function Booking() {
   }, []);
 
   const service = services.find((s) => s.id === serviceId) ?? null;
-  const pro = proId === "any" ? null : professionals.find((p) => p.id === proId) ?? null;
   const day = days.find((d) => d.iso === dayIso) ?? null;
+  const sel = `${serviceId}|${proId}|${dayIso}|${time}`;
+  const hint = hintState.sel === sel ? hintState.text : "";
 
   const proLabel = (id: string | null) => {
     if (!id) return "";
@@ -109,7 +114,7 @@ export default function Booking() {
   const goto = (s: Step) => {
     setStep(s);
     setTouched(false);
-    setHint("");
+    setHintState({ text: "", sel });
     requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
   };
   const next = () => {
@@ -119,7 +124,7 @@ export default function Booking() {
         const firstBad = errors.name ? "b-name" : errors.phone ? "b-phone" : "b-consent";
         requestAnimationFrame(() => document.getElementById(firstBad)?.focus());
       } else {
-        setHint(HINTS[step]);
+        setHintState({ text: HINTS[step], sel });
       }
       return;
     }
