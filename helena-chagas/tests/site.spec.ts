@@ -382,6 +382,21 @@ test.describe("Helena Chagas Nail Design", () => {
     expect(Math.abs(sprigs.c - sprigs.vw / 2), "ramos").toBeLessThanOrEqual(4);
   });
 
+  test("celular: logo e descrição do rodapé centralizadas; desktop segue à esquerda", async ({ page }, info) => {
+    await page.goto("/");
+    const m = await page.locator("footer").evaluate((f) => {
+      const img = f.querySelector("img")!.getBoundingClientRect();
+      const p = f.querySelector("p")!.getBoundingClientRect();
+      return { ic: img.left + img.width / 2, pc: p.left + p.width / 2, il: img.left, pl: p.left, vw: document.documentElement.clientWidth };
+    });
+    if (info.project.name === "mobile-390") {
+      expect(Math.abs(m.ic - m.vw / 2), "logo").toBeLessThanOrEqual(2);
+      expect(Math.abs(m.pc - m.vw / 2), "descrição").toBeLessThanOrEqual(2);
+    } else {
+      expect(Math.abs(m.il - m.pl)).toBeLessThanOrEqual(1);
+    }
+  });
+
   test("desktop: botão do Contato continua à esquerda", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-1440");
     await page.goto("/");

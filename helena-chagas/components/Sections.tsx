@@ -179,7 +179,7 @@ export function Footer() {
   return (
     <footer className="bg-white pb-28 pt-14 md:pb-14">
       <div className="wrap flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-        <div>
+        <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <Image src={brand.logo.src} alt={brand.name} width={brand.logo.width} height={brand.logo.height} loading="lazy" className="h-[72px] w-auto" />
           <p className="mt-4 max-w-[42ch] text-sm text-ink-soft">{brand.description}</p>
         </div>
