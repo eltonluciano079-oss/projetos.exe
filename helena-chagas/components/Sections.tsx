@@ -60,16 +60,15 @@ const VALUES: { title: string; text: string }[] = [
 export function Experience() {
   return (
     <section id="experiencia" className="section bg-white">
-      <div className="wrap">
-        <h2 className="display-lg mx-auto max-w-[18ch] text-center" data-reveal>
+      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <h2 className="display-lg mx-auto max-w-[18ch] text-center lg:col-span-5 lg:mx-0 lg:text-left" data-reveal>
           Do primeiro contato ao último detalhe.
         </h2>
-        <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7" data-stagger>
           {VALUES.map((v) => (
-            <li key={v.title} className="text-center">
-              <span aria-hidden="true" className="mx-auto block h-[2px] w-10 bg-copper-deep" />
-              <h3 className="mt-5 font-display text-[1.5rem]">{v.title}</h3>
-              <p className="mx-auto mt-2 max-w-[28ch] text-[0.95rem] text-ink-soft">{v.text}</p>
+            <li key={v.title} className="border-t border-brown/25 pt-6 text-center lg:text-left">
+              <h3 className="font-display text-[1.5rem]">{v.title}</h3>
+              <p className="mx-auto mt-2 max-w-[32ch] text-[0.95rem] text-ink-soft lg:mx-0">{v.text}</p>
             </li>
           ))}
         </ul>

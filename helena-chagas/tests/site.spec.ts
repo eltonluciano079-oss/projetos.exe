@@ -429,6 +429,26 @@ test.describe("Helena Chagas Nail Design", () => {
     }
   });
 
+  test("experiência: desktop = título à esquerda e valores em 2 colunas; celular centralizado", async ({ page }, info) => {
+    await page.goto("/");
+    const m = await page.locator("#experiencia").evaluate((s) => {
+      const h = s.querySelector("h2")!.getBoundingClientRect();
+      const items = [...s.querySelectorAll("ul > li")].map((li) => {
+        const r = li.getBoundingClientRect();
+        return { left: Math.round(r.left), top: Math.round(r.top), align: getComputedStyle(li).textAlign, border: getComputedStyle(li).borderTopWidth };
+      });
+      return { hl: Math.round(h.left), hr: Math.round(h.right), items, vw: document.documentElement.clientWidth };
+    });
+    expect(m.items.length).toBe(4);
+    if (info.project.name === "desktop-1440") {
+      expect(new Set(m.items.map((i) => i.left)).size, "2 colunas").toBe(2);
+      for (const i of m.items) expect(i.left, "valores à direita do título").toBeGreaterThan(m.hr);
+      for (const i of m.items) expect(i.border).not.toBe("0px");
+    } else {
+      for (const i of m.items) expect(i.align).toBe("center");
+    }
+  });
+
   test("desktop: botão do Contato continua à esquerda", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-1440");
     await page.goto("/");
