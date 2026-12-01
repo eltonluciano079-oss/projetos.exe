@@ -1,79 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/lib/site.config";
 import { Arrow, Sprig } from "./icons";
 
-function LogoVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
-  const pausedRef = useRef(false);
-  const { hero } = siteConfig;
-
-  const apply = useCallback(() => {
-    const v = ref.current;
-    if (!v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const visible = v.dataset.visible !== "0";
-    if (reduce || pausedRef.current || !visible) v.pause();
-    else void v.play().catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const io = new IntersectionObserver(([e]) => {
-      v.dataset.visible = e.isIntersecting ? "1" : "0";
-      apply();
-    });
-    io.observe(v);
-    reduce.addEventListener("change", apply);
-    return () => {
-      io.disconnect();
-      reduce.removeEventListener("change", apply);
-    };
-  }, [apply]);
-
-  const toggle = () => {
-    pausedRef.current = !pausedRef.current;
-    setPaused(pausedRef.current);
-    apply();
-  };
-
-  return (
-    <>
-      <video
-        ref={ref}
-        className="block aspect-[21/9] w-full object-cover"
-        muted
-        loop
-        playsInline
-        preload="none"
-        poster={hero.poster}
-        aria-hidden="true"
-      >
-        <source src={hero.videoWebm} type="video/webm" />
-        <source src={hero.videoMp4} type="video/mp4" />
-      </video>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-pressed={paused}
-        className="absolute bottom-2 right-2 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-copper-deep shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-deep"
-      >
-        <span className="sr-only">Pausar animação do logotipo</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-          {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h4v14H7zM13 5h4v14h-4z" />}
-        </svg>
-      </button>
-    </>
-  );
-}
-
 export default function Hero() {
-  const { brand, hero } = siteConfig;
+  const { brand } = siteConfig;
   return (
     <>
       <section id="topo" className="relative bg-white pt-[var(--header-h)]">
@@ -117,18 +47,6 @@ export default function Hero() {
                 />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-8 md:pb-12">
-        <div className="wrap">
-          <div
-            className="relative mx-auto max-w-[520px] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-28px_rgb(99_59_41/0.4)]"
-            style={{ backgroundColor: hero.videoBg }}
-            data-reveal
-          >
-            <LogoVideo />
           </div>
         </div>
       </section>

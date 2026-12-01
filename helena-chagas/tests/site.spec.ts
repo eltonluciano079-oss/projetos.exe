@@ -72,6 +72,15 @@ test.describe("Helena Chagas Nail Design", () => {
     }, null, { timeout: 15000 });
   });
 
+  test("cartão da logo mora na seção do Studio, não entre o hero e os serviços", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#studio video")).toHaveCount(1);
+    await expect(page.locator("video")).toHaveCount(1);
+    const heroBottom = await page.locator("#topo").evaluate((e) => e.getBoundingClientRect().bottom + window.scrollY);
+    const servTop = await page.locator("#servicos").evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
+    expect(Math.abs(servTop - heroBottom)).toBeLessThan(2);
+  });
+
   test("hero: cartão da logo é baixo e o vídeo continua nítido", async ({ page }) => {
     await page.goto("/");
     const card = page.locator("video").locator("xpath=..");

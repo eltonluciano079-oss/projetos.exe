@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { siteConfig } from "@/lib/site.config";
 import { Check, Plus, Sprig, WhatsAppIcon } from "./icons";
+import LogoCard from "./LogoCard";
 
 const FACTS = [
   `${siteConfig.studio.stations} posições de atendimento, três de cada lado`,
@@ -13,7 +14,7 @@ export function Studio() {
     <section id="studio" className="section bg-cream">
       <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-7" data-reveal>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[22px]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] lg:aspect-[1/1]">
             <Image
               src="/images/studio-ambiente.webp"
               alt="Studio com três posições de atendimento de cada lado e corredor central livre, em tons de rosé e madeira clara"
@@ -42,6 +43,7 @@ export function Studio() {
           <a href="#agendar" className="btn btn-primary mt-10">
             Agendar meu horário
           </a>
+          <LogoCard className="mt-12 max-w-[480px]" />
         </div>
       </div>
     </section>
