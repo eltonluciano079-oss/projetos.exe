@@ -165,7 +165,6 @@ export default function Booking() {
       <div className="wrap">
         <div className="max-w-[640px]" data-reveal>
           <h2 className="display-lg">Agende seu horário.</h2>
-          <p className="mt-6 text-ink-soft">Sem cadastro. Só nome e WhatsApp, e você revê tudo antes de confirmar.</p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-10" data-reveal>

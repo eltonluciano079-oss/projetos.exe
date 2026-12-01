@@ -6,10 +6,7 @@ export default function Services() {
       <div className="wrap">
         <div className="mx-auto max-w-[620px] text-center" data-reveal>
           <h2 className="display-lg">Cada unha, um cuidado.</h2>
-          <p className="mt-6 text-ink-soft">
-            Escolha o procedimento e veja valor e duração na hora de agendar. Tudo em poucos toques,
-            sem cadastro.
-          </p>
+          <p className="mt-6 text-ink-soft">Sem cadastro. Só nome e WhatsApp, e você revê tudo antes de confirmar.</p>
         </div>
 
         <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
