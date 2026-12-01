@@ -183,7 +183,7 @@ export function Footer() {
           <Image src={brand.logo.src} alt={brand.name} width={brand.logo.width} height={brand.logo.height} loading="lazy" className="h-[72px] w-auto" />
           <p className="mt-4 max-w-[42ch] text-sm text-ink-soft">{brand.description}</p>
         </div>
-        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-6 gap-y-2">
+        <nav aria-label="Rodapé" className="flex flex-wrap justify-center gap-x-6 gap-y-2 md:justify-start">
           {siteConfig.nav.map((l) => (
             <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-brown no-underline hover:text-copper-deep">
               {l.label}
@@ -191,7 +191,7 @@ export function Footer() {
           ))}
         </nav>
       </div>
-      <div className="wrap mt-10 border-t border-brown/20 pt-6 text-sm text-ink-soft">
+      <div className="wrap mt-10 border-t border-brown/20 pt-6 text-center text-sm text-ink-soft md:text-left">
         {demo && (
           <p>
             Projeto demonstrativo: <span translate="no">{brand.name}</span> é uma marca fictícia. Imagens ilustrativas, geradas
