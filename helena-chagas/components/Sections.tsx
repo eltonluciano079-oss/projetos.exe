@@ -137,7 +137,10 @@ export function Contact() {
     <section id="contato" className="section bg-cream">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5" data-reveal>
-          <Sprig className="mb-6 h-20 w-40 text-copper/70" />
+          <div className="mb-6 flex items-end" aria-hidden="true">
+            <Sprig className="h-20 w-40 text-copper/70" />
+            <Sprig className="-ml-6 h-20 w-40 -scale-x-100 text-copper/70" />
+          </div>
           <h2 className="display-lg">Vamos conversar?</h2>
           <p className="mt-6 max-w-[36ch] text-ink-soft">Tire dúvidas ou combine um horário direto com o studio.</p>
           <div className="mt-8">

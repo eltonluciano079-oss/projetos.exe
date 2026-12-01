@@ -48,3 +48,10 @@ Você é o agente **Picasso** (landing pages). Responda em português do Brasil,
 ## Escopo (definido pelo usuário)
 Site institucional, só para apresentação/exibição. O foco é o front-end perfeito. A Fase 2 (Supabase, Google Agenda, WhatsApp Cloud API, painel admin, módulo `scheduling`, deploy) está FORA do escopo, salvo pedido novo. O agendamento fica como demonstração visual.
 - Serviços (Pexels, fotos em https://www.pexels.com/photo/<id>/, autores a confirmar): `servico-esmaltacao.webp` 3557600; `servico-alongamento.webp` 30794447; `servico-nail-art.webp` 13867817; `servico-manutencao.webp` 9774611. Recortes 4:5 com leve tom quente.
+
+## Estado atual (fim da sessão)
+- Fase 1 visual concluída, aguardando aprovação final do usuário. Fase 2 fora do escopo (site de exibição).
+- Prévia (privada): https://claude.ai/artifact/5YWswqicmDXV5irodYGAu6 (v16). Branch: `helena-chagas-nail-design`, pasta `helena-chagas/` do repositório `eltonluciano079-oss/projetos.exe`.
+- Verificado: tsc, lint e build com saída 0; 49 testes Playwright passam (1 pulado de propósito); axe WCAG 2.2 AA com 0 violações a 1440px e 390px; sem estouro horizontal de 320 a 1920px.
+- Pendências que só o usuário resolve: testar no celular real e com leitor de tela, fotos reais do studio, autores das fotos do Pexels, contato real.
+- Armadilhas: limpar `.next/cache/images` ao trocar foto com o mesmo nome; Tailwind 4 espelha com a propriedade `scale` (não `transform`); axe exige `browser.newContext()`; a prévia estática precisa de `npm i --no-save esbuild @tailwindcss/cli`.

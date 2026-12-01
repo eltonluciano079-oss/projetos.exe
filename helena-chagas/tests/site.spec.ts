@@ -322,6 +322,27 @@ test.describe("Helena Chagas Nail Design", () => {
     expect(seen[0].name).toContain("Pular");
   });
 
+  test("contato: ramos em par (dois ramos espelhados, não um sozinho)", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#contato svg.sprig")).toHaveCount(2);
+    const boxes = await page.locator("#contato svg.sprig").evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { top: Math.round(r.top), left: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height) };
+      }),
+    );
+    expect(boxes[0].top).toBe(boxes[1].top);
+    expect(boxes[0].w).toBe(boxes[1].w);
+    expect(boxes[1].left).toBeGreaterThan(boxes[0].left);
+    const flip = await page.locator("#contato svg.sprig").nth(1).evaluate((e) => {
+      const cs = getComputedStyle(e);
+      return { scale: cs.scale, transform: cs.transform };
+    });
+    expect(flip.scale.startsWith("-") || flip.transform.startsWith("matrix(-")).toBe(true);
+    const first = await page.locator("#contato svg.sprig").nth(0).evaluate((e) => getComputedStyle(e).scale);
+    expect(first.startsWith("-")).toBe(false);
+  });
+
   test("dados de demonstração em números, marcados como exemplo", async ({ page }) => {
     await page.goto("/");
     const serv = page.locator("#servicos");
