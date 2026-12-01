@@ -274,6 +274,54 @@ test.describe("Helena Chagas Nail Design", () => {
     if (page.viewportSize()!.width >= 1024) expect(new Set(tops).size).toBe(1);
   });
 
+  test("celular: fotos dos serviços ficam baixas para a página não ficar longa", async ({ page }) => {
+    await page.goto("/");
+    await reveal(page, "#servicos ul");
+    const hs = await page.locator("#servicos ul > li > div").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    const vw = page.viewportSize()!.width;
+    if (vw < 640) for (const h of hs) expect(h).toBeLessThanOrEqual(215);
+  });
+
+  test("todas as imagens carregam ao rolar a página devagar", async ({ page }) => {
+    await page.goto("/");
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 350) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 140));
+      }
+    });
+    await page.waitForTimeout(1200);
+    const bad = await page.evaluate(() =>
+      [...document.images].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.currentSrc || i.src),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  test("teclado: cada controle tem nome e foco visível, sem armadilha", async ({ page }) => {
+    await page.goto("/");
+    const seen: { name: string; ring: boolean; tag: string }[] = [];
+    for (let i = 0; i < 90; i++) {
+      await page.keyboard.press("Tab");
+      const info = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || el === document.body) return null;
+        const cs = getComputedStyle(el);
+        const name = (el.getAttribute("aria-label") || el.textContent || (el as HTMLInputElement).placeholder || el.getAttribute("title") || "").trim();
+        const labelled = !!el.id && !!document.querySelector(`label[for="${el.id}"]`);
+        const wrapped = !!el.closest("label");
+        const ring = (parseFloat(cs.outlineWidth) > 0 && cs.outlineStyle !== "none") || cs.boxShadow !== "none";
+        return { name: name || (labelled || wrapped ? "label" : ""), ring, tag: el.tagName };
+      });
+      if (!info) break;
+      seen.push(info);
+    }
+    expect(seen.length).toBeGreaterThan(15);
+    expect(seen.filter((s) => !s.name).map((s) => s.tag)).toEqual([]);
+    // rádios visualmente ocultos mostram o foco no rótulo (has-focus-visible); os demais precisam do anel
+    expect(seen.filter((s) => !s.ring && s.tag !== "INPUT").map((s) => s.name)).toEqual([]);
+    expect(seen[0].name).toContain("Pular");
+  });
+
   test("dados de demonstração em números, marcados como exemplo", async ({ page }) => {
     await page.goto("/");
     const serv = page.locator("#servicos");

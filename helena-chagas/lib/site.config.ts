@@ -83,7 +83,7 @@ export const siteConfig = {
       description: "Cor e brilho com acabamento cuidadoso, nas suas unhas naturais.",
       durationMin: 60 as number | null,
       priceFrom: 60 as number | null,
-      image: { src: "/images/servico-esmaltacao.webp", alt: "Dedos com unhas curtas esmaltadas em nude rosado, sobre fundo rosa" },
+      image: { src: "/images/servico-esmaltacao.webp", alt: "Mão com unhas curtas esmaltadas em nude, sobre uma manta de tricô bege" },
     },
     {
       id: "alongamento",
@@ -99,7 +99,7 @@ export const siteConfig = {
       description: "Francesinha, brilho, cromado e detalhes delicados.",
       durationMin: 90 as number | null,
       priceFrom: 80 as number | null,
-      image: { src: "/images/servico-nail-art.webp", alt: "Mão com unhas longas em degradê rosa e desenho de flor branca, sobre fundo azul" },
+      image: { src: "/images/servico-nail-art.webp", alt: "Mão com unhas amendoadas em nude e desenho de ondas brancas, com um colar fino" },
     },
     {
       id: "manutencao",
