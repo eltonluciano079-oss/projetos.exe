@@ -163,7 +163,7 @@ export default function Booking() {
   return (
     <section id="agendar" className="section bg-blush">
       <div className="wrap">
-        <div className="max-w-[640px]" data-reveal>
+        <div className="mx-auto max-w-[640px] text-center" data-reveal>
           <h2 className="display-lg">Agende seu horário.</h2>
         </div>
 

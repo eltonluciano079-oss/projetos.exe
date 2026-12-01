@@ -160,7 +160,7 @@ export function Contact() {
           {rows.map(([k, v]) => (
             <div key={k} className="grid gap-1 border-t border-brown/25 py-5 last:border-b sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6">
               <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">{k}</dt>
-              <dd className={`font-display text-2xl [overflow-wrap:anywhere] ${v ? "" : "text-ink-soft"}`}>{v ?? pending}</dd>
+              <dd className={`font-display text-2xl [text-wrap:balance] [overflow-wrap:anywhere] ${v ? "" : "text-ink-soft"}`}>{v ?? pending}</dd>
             </div>
           ))}
         </dl>
