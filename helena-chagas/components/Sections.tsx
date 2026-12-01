@@ -98,7 +98,7 @@ export function Testimonials() {
 
 export function Faq() {
   return (
-    <section id="duvidas" className="section bg-blush">
+    <section id="duvidas" className="section bg-white">
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
         <h2 className="display-lg lg:col-span-5" data-reveal>
           Perguntas frequentes.

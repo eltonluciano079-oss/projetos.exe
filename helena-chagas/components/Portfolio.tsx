@@ -87,7 +87,7 @@ export default function Portfolio() {
                   lastTrigger.current = e.currentTarget;
                   setActive(i);
                 }}
-                className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-blush text-left"
+                className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-blush text-left"
                 aria-label={`Ampliar: ${p.title}`}
               >
                 <Image

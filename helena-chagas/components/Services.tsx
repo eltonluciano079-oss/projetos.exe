@@ -2,7 +2,7 @@ import { siteConfig, formatDuration, formatPrice } from "@/lib/site.config";
 
 export default function Services() {
   return (
-    <section id="servicos" className="section bg-blush">
+    <section id="servicos" className="section bg-cream">
       <div className="wrap">
         <div className="mx-auto max-w-[620px] text-center" data-reveal>
           <h2 className="display-lg">Cada unha, um cuidado.</h2>

@@ -125,7 +125,7 @@ export default function Hero() {
       <section className="bg-white pb-10 md:pb-14">
         <div className="wrap">
           <div
-            className="relative mx-auto max-w-[560px] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-28px_rgb(99_59_41/0.45)]"
+            className="relative mx-auto max-w-[560px] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-28px_rgb(99_59_41/0.4)]"
             style={{ backgroundColor: hero.videoBg }}
             data-reveal
           >

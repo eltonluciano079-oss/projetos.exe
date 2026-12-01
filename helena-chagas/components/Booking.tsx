@@ -172,7 +172,7 @@ export default function Booking() {
             </dl>
           </aside>
 
-          <div ref={panelRef} className="min-w-0 rounded-[22px] bg-white p-5 shadow-[0_24px_50px_-30px_rgb(99_59_41/0.35)] sm:p-8 lg:col-span-8">
+          <div ref={panelRef} className="min-w-0 rounded-[22px] bg-white p-5 shadow-[0_24px_50px_-28px_rgb(99_59_41/0.4)] sm:p-8 lg:col-span-8">
             {done ? (
               <div role="status" aria-live="polite">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-copper-deep text-white">

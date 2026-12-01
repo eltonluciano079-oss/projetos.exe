@@ -37,3 +37,7 @@ Você é o agente **Picasso** (landing pages). Responda em português do Brasil,
 3. Trocar fotos escuras do portfólio por claras; FAQ em fundo branco (hoje colado no blush do agendamento); integrar melhor o cartão do vídeo.
 4. Rodar as 3 revisões, o detector e gerar DESIGN.md.
 5. Só depois da aprovação: Fase 2.
+
+## Créditos das fotos (Pexels, licença livre)
+- `nude-perolas.webp`: Elena Sher, https://www.pexels.com/photo/elegant-close-up-of-hand-with-manicure-and-pearl-details-34941685/
+- `rosado-delicado.webp`: cottonbro studio, https://www.pexels.com/photo/photo-of-a-woman-s-hands-6941115/ (recorte 4:5)
