@@ -343,6 +343,20 @@ test.describe("Helena Chagas Nail Design", () => {
     expect(first.startsWith("-")).toBe(false);
   });
 
+  test("contato: título 'Vamos conversar?' centralizado no celular", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile-390");
+    await page.goto("/");
+    const h = page.locator("#contato h2");
+    await h.scrollIntoViewIfNeeded();
+    const r = await h.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const t = range.getBoundingClientRect();
+      return { center: t.left + t.width / 2, vw: document.documentElement.clientWidth };
+    });
+    expect(Math.abs(r.center - r.vw / 2)).toBeLessThanOrEqual(2);
+  });
+
   test("dados de demonstração em números, marcados como exemplo", async ({ page }) => {
     await page.goto("/");
     const serv = page.locator("#servicos");

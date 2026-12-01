@@ -141,7 +141,7 @@ export function Contact() {
             <Sprig className="h-20 w-40 text-copper/70" />
             <Sprig className="-ml-6 h-20 w-40 -scale-x-100 text-copper/70" />
           </div>
-          <h2 className="display-lg">Vamos conversar?</h2>
+          <h2 className="display-lg text-center lg:text-left">Vamos conversar?</h2>
           <p className="mt-6 max-w-[36ch] text-ink-soft">Tire dúvidas ou combine um horário direto com o studio.</p>
           <div className="mt-8">
             {waHref ? (
