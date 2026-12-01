@@ -124,7 +124,7 @@ const pending = "A confirmar";
 export function Contact() {
   const c = siteConfig.contact;
   const rows: [string, string | null][] = [
-    ["WhatsApp", c.whatsapp ? c.phone ?? c.whatsapp : null],
+    ["WhatsApp", c.phone ?? c.whatsapp],
     ["Endereço", c.address ? `${c.address}${c.city ? `, ${c.city}` : ""}` : null],
     ["Horário de funcionamento", c.hours],
     ["Instagram", c.instagram],
@@ -150,7 +150,7 @@ export function Contact() {
                   <WhatsAppIcon className="h-5 w-5" />
                   Falar no WhatsApp
                 </button>
-                <p className="mt-3 text-sm text-ink-soft">O botão será ativado quando o número for confirmado.</p>
+                <p className="mt-3 text-sm text-ink-soft">Demonstração: o botão não abre conversa real.</p>
               </>
             )}
           </div>
@@ -190,8 +190,7 @@ export function Footer() {
         {demo && (
           <p>
             Projeto demonstrativo: <span translate="no">{brand.name}</span> é uma marca fictícia. Imagens ilustrativas, geradas
-            por IA ou de bancos de imagens gratuitos. Preços, horários e contatos ainda não foram
-            definidos.
+            por IA ou de bancos de imagens gratuitos. Preços, horários e contatos são exemplos.
           </p>
         )}
         <p className="mt-2">

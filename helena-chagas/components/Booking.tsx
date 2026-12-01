@@ -217,7 +217,7 @@ export default function Booking() {
                   </button>
                 </div>
                 {!waHref && (
-                  <p className="mt-3 text-sm text-ink-soft">O envio pelo WhatsApp será ativado quando o número do studio for confirmado.</p>
+                  <p className="mt-3 text-sm text-ink-soft">Demonstração: nenhuma mensagem é enviada.</p>
                 )}
               </div>
             ) : (

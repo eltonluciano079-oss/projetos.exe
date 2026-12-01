@@ -236,13 +236,21 @@ test.describe("Helena Chagas Nail Design", () => {
     await expect(d).toHaveJSProperty("open", false);
   });
 
-  test("não exibe dados inventados: pendentes aparecem como 'A confirmar'", async ({ page }) => {
+  test("dados de demonstração em números, marcados como exemplo", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#contato")).toContainText("A confirmar");
-    await expect(page.locator("#servicos")).toContainText("Valor a confirmar");
-    await expect(page.locator("body")).not.toContainText(/R\$\s?\d/);
-    await expect(page.locator("#depoimentos")).toHaveCount(0);
+    const serv = page.locator("#servicos");
+    await expect(serv).toContainText("A partir de R$");
+    await expect(serv).toContainText("2h30");
+    await expect(serv).toContainText("R$ 60,00");
+    await expect(serv).not.toContainText("a confirmar");
+    const c = page.locator("#contato");
+    await expect(c).toContainText("(11) 90000-0000");
+    await expect(c).toContainText("123");
+    await expect(c).toContainText("9h às 19h");
+    await expect(c).not.toContainText("A confirmar");
     await expect(page.locator("footer")).toContainText("marca fictícia");
+    await expect(page.locator("footer")).toContainText("exemplos");
+    await expect(page.locator("#depoimentos")).toHaveCount(0);
   });
 
   test("imagens: todas com alt e sem deformação", async ({ page }) => {
