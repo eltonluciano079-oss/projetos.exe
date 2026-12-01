@@ -72,6 +72,22 @@ test.describe("Helena Chagas Nail Design", () => {
     }, null, { timeout: 15000 });
   });
 
+  test("hero: botão pausa e retoma o vídeo (WCAG 2.2.2)", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("video").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    const btn = page.getByRole("button", { name: "Pausar animação do logotipo" });
+    const box = await btn.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await page.waitForFunction(() => !(document.querySelector("video") as HTMLVideoElement).paused, null, { timeout: 15000 });
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "true");
+    expect(await page.locator("video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-pressed", "false");
+    await page.waitForFunction(() => !(document.querySelector("video") as HTMLVideoElement).paused, null, { timeout: 15000 });
+  });
+
   test("hero: vídeo fica pausado com prefers-reduced-motion", async ({ browser }, info) => {
     const ctx = await browser.newContext({ ...info.project.use, reducedMotion: "reduce" });
     const page = await ctx.newPage();
