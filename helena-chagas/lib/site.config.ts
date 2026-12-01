@@ -107,7 +107,7 @@ export const siteConfig = {
       description: "Para manter suas unhas bonitas e saudáveis entre uma sessão e outra.",
       durationMin: 90 as number | null,
       priceFrom: 100 as number | null,
-      image: { src: "/images/servico-manutencao.webp", alt: "Duas mãos de pele lisa e hidratada se tocando, sobre fundo rosa claro" },
+      image: { src: "/images/servico-manutencao.webp", alt: "Uma mão segurando um pote de creme hidratante e a outra tocando o creme, sobre fundo bege" },
     },
   ] satisfies Service[],
   professionals: [
