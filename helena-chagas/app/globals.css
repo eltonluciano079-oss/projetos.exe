@@ -1,0 +1,309 @@
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/montserrat/index.css";
+@import "@fontsource/allura/400.css";
+@import "tailwindcss";
+
+/* Paleta do briefing; o layout pode sobrescrever via siteConfig.theme (white label). */
+:root {
+  --c-cream: #f8efe0;
+  --c-nude: #e6c5ad;
+  --c-rose: #ca998c;
+  --c-copper: #b47859;
+  --c-brown: #633b29;
+  --c-brown-deep: #4a2b1d;
+  --c-ink-soft: #684433;
+  --c-cream-deep: #f1e2cd;
+  --c-white: #ffffff;
+  --c-blush: #fbf1eb;
+  --c-copper-deep: #9c6247;
+  --header-h: 80px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-cream: var(--c-cream);
+  --color-cream-deep: var(--c-cream-deep);
+  --color-white: var(--c-white);
+  --color-blush: var(--c-blush);
+  --color-copper-deep: var(--c-copper-deep);
+  --color-nude: var(--c-nude);
+  --color-rose: var(--c-rose);
+  --color-copper: var(--c-copper);
+  --color-brown: var(--c-brown);
+  --color-brown-deep: var(--c-brown-deep);
+  --color-ink-soft: var(--c-ink-soft);
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
+  --font-script: "Allura", cursive;
+}
+
+@layer base {
+html {
+  background: var(--c-white);
+  color: var(--c-brown);
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 400;
+  background: var(--c-white);
+  color: var(--c-brown);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  line-height: 1.04;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Superfícies do navegador que também carregam a marca */
+::selection {
+  background: var(--c-copper);
+  color: var(--c-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-brown);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-brown :focus-visible {
+  outline-color: var(--c-cream);
+}
+
+html {
+  scrollbar-color: var(--c-copper) var(--c-white);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-white);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-nude);
+  border-radius: 10px;
+  border: 2px solid var(--c-white);
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder {
+  color: var(--c-ink-soft);
+  opacity: 0.9;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+}
+
+@layer components {
+  @media (min-width: 768px) {
+    :root {
+      --header-h: 92px;
+    }
+  }
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 40px;
+  }
+}
+
+.section {
+  padding-block: clamp(72px, 11vw, 144px);
+}
+
+.display-xl {
+  font-size: clamp(2.9rem, 6.6vw, 5.25rem);
+  line-height: 1;
+}
+.display-lg {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.script {
+  font-family: "Allura", cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 1.18em;
+  line-height: 0.9;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  white-space: nowrap;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.35s var(--ease-out-expo),
+    color 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo),
+    box-shadow 0.35s var(--ease-out-expo);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+.btn-primary {
+  background: var(--c-copper-deep);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgb(156 98 71 / 0.6);
+}
+.btn-primary:hover {
+  background: var(--c-brown);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -10px rgb(99 59 41 / 0.6);
+}
+.btn-ghost {
+  border-color: var(--c-brown);
+  color: var(--c-brown);
+  background: transparent;
+}
+.btn-ghost:hover {
+  background: var(--c-blush);
+  transform: translateY(-2px);
+}
+.btn-cream {
+  background: var(--c-cream);
+  color: var(--c-brown);
+}
+.btn-cream:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Entrada do hero (CSS puro: o conteúdo nasce visível se não houver animação) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 1s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+/* Revelação ao rolar: o conteúdo nasce visível; só vira "escondido" depois que o JS liga .js-reveal */
+.js-reveal [data-reveal],
+.js-reveal [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo);
+}
+.js-reveal [data-reveal].reveal-in,
+.js-reveal [data-stagger] > .reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Linha botânica que se desenha ao entrar */
+.sprig path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Accordion */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+dialog::backdrop {
+  background: rgb(74 43 29 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+}

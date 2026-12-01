@@ -1,0 +1,224 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { execSync } from "node:child_process";
+
+const consoleProblems = (page: Page) => {
+  const errs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  page.on("pageerror", (e) => errs.push(`pageerror: ${e.message}`));
+  page.on("requestfailed", (r) => errs.push(`requestfailed: ${r.url()}`));
+  page.on("response", (r) => r.status() >= 400 && errs.push(`http ${r.status()}: ${r.url()}`));
+  return errs;
+};
+
+/** Leva a seção à tela como uma pessoa faria, para os gatilhos de rolagem (GSAP) dispararem. */
+async function reveal(page: Page, selector: string) {
+  await page.locator(selector).first().evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(1400);
+}
+
+async function scrollThrough(page: Page) {
+  await page.evaluate(async () => {
+    const h = document.documentElement.scrollHeight;
+    for (let y = 0; y < h; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(400);
+}
+
+test.describe("Helena Chagas Nail Design", () => {
+  test("carrega sem erros e sem rolagem horizontal", async ({ page }, info) => {
+    const errs = consoleProblems(page);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await scrollThrough(page);
+    const m = await page.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }));
+    expect(m.sw, "rolagem horizontal").toBeLessThanOrEqual(m.cw);
+    expect(errs, errs.join("\n")).toEqual([]);
+    await page.screenshot({ path: `evidence/${info.project.name}-full.png`, fullPage: true });
+    await page.screenshot({ path: `evidence/${info.project.name}-hero.png` });
+  });
+
+  test("hero: textos e botões em HTML, vídeo mudo em loop, arquivo sem áudio", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Sua beleza");
+    await expect(page.getByRole("link", { name: /Agendar meu horário/ }).first()).toHaveAttribute("href", "#agendar");
+    await expect(page.getByRole("link", { name: /Conheça nosso trabalho/ })).toHaveAttribute("href", "#portfolio");
+    const v = page.locator("video");
+    await expect(v).toHaveJSProperty("muted", true);
+    await expect(v).toHaveJSProperty("loop", true);
+    const streams = execSync(
+      "ffprobe -v error -show_entries stream=codec_type -of csv=p=0 public/media/hero-logo.mp4",
+    ).toString();
+    expect(streams).not.toContain("audio");
+    const dur = Number(
+      execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 public/media/hero-logo.mp4").toString(),
+    );
+    expect(dur).toBeGreaterThan(7);
+    expect(dur).toBeLessThan(9);
+  });
+
+  test("hero: vídeo toca com movimento normal (pausa fora da tela)", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("video").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.waitForFunction(() => {
+      const v = document.querySelector("video") as HTMLVideoElement | null;
+      return !!v && !v.paused && v.currentTime > 0.2;
+    }, null, { timeout: 15000 });
+  });
+
+  test("hero: vídeo fica pausado com prefers-reduced-motion", async ({ browser }, info) => {
+    const ctx = await browser.newContext({ ...info.project.use, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await page.waitForTimeout(1200);
+    expect(await page.locator("video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await ctx.close();
+  });
+
+  test("portfólio: filtros e lightbox funcionam", async ({ page }) => {
+    await page.goto("/");
+    const list = page.locator("#portfolio ul[aria-live]");
+    await reveal(page, "#portfolio ul[aria-live]");
+    await expect(list.locator("li")).toHaveCount(5);
+    await page.getByRole("button", { name: "Natural", exact: true }).click();
+    await expect(list.locator("li")).toHaveCount(1);
+    await page.getByRole("button", { name: "Todos", exact: true }).click();
+    await expect(list.locator("li")).toHaveCount(5);
+    await list.locator("li button").first().click();
+    const dlg = page.getByRole("dialog");
+    await expect(dlg).toBeVisible();
+    await expect(dlg).toContainText("Imagem ilustrativa");
+    await dlg.getByRole("button", { name: "Próxima" }).click();
+    await page.keyboard.press("Escape");
+    await expect(dlg).toBeHidden();
+  });
+
+  test("agendamento: fluxo completo com validação", async ({ page }, info) => {
+    await page.goto("/");
+    await reveal(page, "#agendar form");
+    const next = page.getByRole("button", { name: /Continuar|Confirmar agendamento/ });
+
+    // sem escolher nada, não avança e explica o motivo
+    await next.click();
+    await expect(page.getByText("Passo 1 de 5")).toBeVisible();
+    await expect(page.locator("#agendar").getByRole("alert")).toContainText("Escolha um procedimento");
+
+    await page.getByLabel(/Alongamento/).check({ force: true });
+    await next.click();
+    await expect(page.getByText("Passo 2 de 5")).toBeVisible();
+    await page.getByLabel("Primeira disponível").check({ force: true });
+    await next.click();
+    await expect(page.getByText("Passo 3 de 5")).toBeVisible();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, "rolagem horizontal no passo 3 (dias)").toBeLessThanOrEqual(0);
+    await page.locator('input[name="day"]').nth(1).check({ force: true });
+    await page.locator('input[name="time"]').nth(2).check({ force: true });
+    await next.click();
+    await expect(page.getByText("Passo 4 de 5")).toBeVisible();
+
+    // dados inválidos mostram erros
+    await next.click();
+    await expect(page.getByText("Digite seu nome.")).toBeVisible();
+    await expect(page.getByText(/Digite um WhatsApp com DDD/)).toBeVisible();
+    await page.getByLabel("Nome", { exact: true }).fill("Maria Souza");
+    await page.getByLabel("WhatsApp", { exact: true }).fill("1199");
+    await next.click();
+    await expect(page.getByText(/Digite um WhatsApp com DDD/)).toBeVisible();
+    await page.getByLabel("WhatsApp", { exact: true }).fill("11912345678");
+    await expect(page.getByLabel("WhatsApp", { exact: true })).toHaveValue("(11) 91234-5678");
+    await next.click();
+    await expect(page.getByText(/aceite o uso dos dados/)).toBeVisible();
+    await page.getByLabel(/Aceito que o studio/).check();
+    await next.click();
+
+    await expect(page.getByText("Passo 5 de 5")).toBeVisible();
+    await expect(page.locator("#agendar")).toContainText("Maria Souza");
+    await expect(page.locator("#agendar")).toContainText("(11) 91234-5678");
+    await page.screenshot({ path: `evidence/${info.project.name}-agendamento-revisao.png` });
+    await next.click();
+
+    // honestidade: sem backend, nada é "reservado"
+    await expect(page.locator("#agendar")).toContainText("nenhum horário");
+    await expect(page.locator("#agendar")).toContainText("foi reservado");
+  });
+
+  test("agendamento: clicar num serviço pré-seleciona o procedimento", async ({ page }) => {
+    await page.goto("/");
+    await reveal(page, "#servicos ul");
+    await page.locator("#servicos a[data-service]").nth(1).click();
+    await expect(page.getByText("Passo 2 de 5")).toBeVisible();
+  });
+
+  test("filtrar o portfólio não deixa as seções de baixo invisíveis", async ({ page }) => {
+    await page.goto("/");
+    await reveal(page, "#portfolio ul[aria-live]");
+    await page.getByRole("button", { name: "Natural", exact: true }).click();
+    await page.waitForTimeout(500);
+    await page.locator("#agendar form").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(page.locator("#agendar form")).toBeVisible({ timeout: 4000 });
+    await expect(page.locator("#agendar [data-reveal]").first()).toHaveCSS("opacity", "1", { timeout: 4000 });
+  });
+
+  test("FAQ abre e fecha", async ({ page }) => {
+    await page.goto("/");
+    await reveal(page, "#duvidas details");
+    const d = page.locator("#duvidas details").first();
+    await d.locator("summary").click();
+    await expect(d).toHaveJSProperty("open", true);
+    await d.locator("summary").click();
+    await expect(d).toHaveJSProperty("open", false);
+  });
+
+  test("não exibe dados inventados: pendentes aparecem como 'A confirmar'", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#contato")).toContainText("A confirmar");
+    await expect(page.locator("#servicos")).toContainText("Valor a confirmar");
+    await expect(page.locator("body")).not.toContainText(/R\$\s?\d/);
+    await expect(page.locator("#depoimentos")).toHaveCount(0);
+    await expect(page.locator("footer")).toContainText("marca fictícia");
+  });
+
+  test("imagens: todas com alt e sem deformação", async ({ page }) => {
+    await page.goto("/");
+    await scrollThrough(page);
+    await page.evaluate(() => document.querySelectorAll("img[loading=lazy]").forEach((i) => ((i as HTMLImageElement).loading = "eager")));
+    await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete), null, { timeout: 15000 });
+    const bad = await page.evaluate(() =>
+      Array.from(document.images)
+        .map((i) => ({
+          src: i.currentSrc.split("/").pop(),
+          alt: i.getAttribute("alt"),
+          ok: i.complete && i.naturalWidth > 0,
+          ratio: i.naturalWidth / i.naturalHeight,
+          shown: i.getBoundingClientRect().width / i.getBoundingClientRect().height,
+          fit: getComputedStyle(i).objectFit,
+        }))
+        .filter((i) => i.alt === null || !i.ok || (i.fit === "fill" && Math.abs(i.ratio - i.shown) / i.ratio > 0.03)),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  test("menu mobile abre e navega (somente celular)", async ({ page }, info) => {
+    test.skip(info.project.name !== "mobile-390");
+    await page.goto("/");
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await page.getByRole("link", { name: "Portfólio" }).first().click();
+    await expect(page).toHaveURL(/#portfolio/);
+  });
+
+  test("acessibilidade: axe sem violações sérias", async ({ page }) => {
+    await page.goto("/");
+    await scrollThrough(page);
+    await page.waitForTimeout(1200); // termina a transição do botão fixo do celular
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    const serious = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+    expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
+  });
+});
