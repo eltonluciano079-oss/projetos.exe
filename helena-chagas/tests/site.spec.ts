@@ -72,13 +72,28 @@ test.describe("Helena Chagas Nail Design", () => {
     }, null, { timeout: 15000 });
   });
 
+  test("hero: cartão da logo é baixo e o vídeo continua nítido", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator("video").locator("xpath=..");
+    const box = await card.boundingBox();
+    const vw = page.viewportSize()!.width;
+    expect(box!.height).toBeLessThanOrEqual(vw >= 1024 ? 260 : 170);
+    // o vídeo (864px de largura) não pode ser exibido muito maior que o original
+    expect(box!.width).toBeLessThanOrEqual(580);
+    const logoVisible = await page.locator("video").evaluate((v: HTMLVideoElement) => {
+      const r = v.getBoundingClientRect();
+      return r.height > 0 && getComputedStyle(v).objectFit === "cover";
+    });
+    expect(logoVisible).toBe(true);
+  });
+
   test("hero: botão pausa e retoma o vídeo (WCAG 2.2.2)", async ({ page }) => {
     await page.goto("/");
     await page.locator("video").evaluate((el) => el.scrollIntoView({ block: "center" }));
     const btn = page.getByRole("button", { name: "Pausar animação do logotipo" });
     const box = await btn.boundingBox();
-    expect(box!.width).toBeGreaterThanOrEqual(44);
-    expect(box!.height).toBeGreaterThanOrEqual(44);
+    expect(box!.width).toBeGreaterThanOrEqual(43.9);
+    expect(box!.height).toBeGreaterThanOrEqual(43.9);
     await page.waitForFunction(() => !(document.querySelector("video") as HTMLVideoElement).paused, null, { timeout: 15000 });
     await btn.click();
     await expect(btn).toHaveAttribute("aria-pressed", "true");

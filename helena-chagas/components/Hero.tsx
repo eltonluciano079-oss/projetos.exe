@@ -46,7 +46,7 @@ function LogoVideo() {
     <>
       <video
         ref={ref}
-        className="block aspect-video w-full object-cover"
+        className="block aspect-[21/9] w-full object-cover"
         muted
         loop
         playsInline
@@ -121,10 +121,10 @@ export default function Hero() {
         </div>
       </section>
 
-      <section className="bg-white pb-10 md:pb-14">
+      <section className="bg-white pb-8 md:pb-12">
         <div className="wrap">
           <div
-            className="relative mx-auto max-w-[560px] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-28px_rgb(99_59_41/0.4)]"
+            className="relative mx-auto max-w-[520px] overflow-hidden rounded-[22px] shadow-[0_24px_50px_-28px_rgb(99_59_41/0.4)]"
             style={{ backgroundColor: hero.videoBg }}
             data-reveal
           >
