@@ -43,3 +43,4 @@ Você é o agente **Picasso** (landing pages). Responda em português do Brasil,
 - `rosado-delicado.webp`: cottonbro studio, https://www.pexels.com/photo/photo-of-a-woman-s-hands-6941115/ (recorte 4:5)
 - `detalhe-delicado.webp`: Mikhail Nilov, https://www.pexels.com/photo/close-up-of-two-touching-hands-7780677/ (recorte 4:5)
 - `rosa-brilho.webp`: Pexels, foto 939835 (https://www.pexels.com/photo/939835/; autor a confirmar na página), recorte 4:5. Substitui `nude-brilho.webp` (fundo escuro).
+- `hero-maos.webp`: Pexels, foto 10182680 (https://www.pexels.com/photo/10182680/; autor a confirmar na página), recorte 4:4,2. Substitui `hero-mao.webp` (repetia a foto do portfólio).

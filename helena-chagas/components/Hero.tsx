@@ -108,12 +108,12 @@ export default function Hero() {
             <div className="rounded-[28px] bg-blush p-3 md:p-4">
               <div className="relative aspect-[5/4] overflow-hidden rounded-[20px] md:aspect-[4/4.2]">
                 <Image
-                  src="/images/hero-mao.webp"
-                  alt="Mão com unhas amendoadas em rosa nude, segurando um guardanapo branco"
+                  src="/images/hero-maos.webp"
+                  alt="Duas mãos com unhas longas amendoadas em rosa nude, apoiadas numa mesa branca com flores ao fundo"
                   fill
                   priority
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className="object-cover object-[50%_35%]"
+                  className="object-cover object-[50%_30%]"
                 />
               </div>
             </div>
