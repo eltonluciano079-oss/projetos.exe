@@ -326,7 +326,7 @@ export default function Booking() {
                         ) : (
                           <p className="text-sm text-ink-soft">Escolha um dia para ver os horários.</p>
                         )}
-                        <p className="mt-3 text-[0.8rem] text-ink-soft">Horários de exemplo. A agenda real é conectada na próxima fase.</p>
+                        <p className="mt-3 text-[0.8rem] text-ink-soft">Horários de exemplo.</p>
                       </fieldset>
                     </div>
                   )}

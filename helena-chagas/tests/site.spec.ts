@@ -166,6 +166,8 @@ test.describe("Helena Chagas Nail Design", () => {
     await page.getByLabel("Primeira disponível").check({ force: true });
     await next.click();
     await expect(page.getByText("Passo 3 de 5")).toBeVisible();
+    await expect(page.locator("#agendar")).toContainText("Horários de exemplo.");
+    await expect(page.locator("#agendar")).not.toContainText("próxima fase", { timeout: 500 });
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, "rolagem horizontal no passo 3 (dias)").toBeLessThanOrEqual(0);
