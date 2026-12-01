@@ -203,6 +203,7 @@ Cantos arredondados em escala curta: 12px (campos), 14px (botões), 16px (opçõ
 - **Background:** branco sobre faixa blush (agendamento); foto direta sobre branco (portfólio).
 - **Shadow Strategy:** ver Elevation & Depth.
 - **Internal Padding:** 20px no celular, 32px a partir de 640px.
+- **Coluna de serviço:** foto no topo com raio de 22px (4:3 no celular, 4:5 a partir de 640px), depois título, descrição, preço e link "Agendar". Título com altura reservada para 2 linhas e descrição que cresce, para os preços e botões ficarem alinhados entre as colunas.
 
 ### Inputs / Fields
 - **Style:** borda marrom a 40%, fundo branco, raio de 12px, altura de 52px.

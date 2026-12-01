@@ -12,6 +12,8 @@ export type Service = {
   durationMin: number | null;
   /** reais; null = pendente de confirmação */
   priceFrom: number | null;
+  /** foto ilustrativa do serviço */
+  image: { src: string; alt: string };
 };
 
 export type Professional = {
@@ -81,6 +83,7 @@ export const siteConfig = {
       description: "Cor e brilho com acabamento cuidadoso, nas suas unhas naturais.",
       durationMin: 60 as number | null,
       priceFrom: 60 as number | null,
+      image: { src: "/images/servico-esmaltacao.webp", alt: "Dedos com unhas curtas esmaltadas em nude rosado, sobre fundo rosa" },
     },
     {
       id: "alongamento",
@@ -88,6 +91,7 @@ export const siteConfig = {
       description: "Formatos amendoado, bailarina e outros, no comprimento que combina com você.",
       durationMin: 150 as number | null,
       priceFrom: 150 as number | null,
+      image: { src: "/images/servico-alongamento.webp", alt: "Mãos com unhas longas em lilás claro brilhante, sobre cetim branco" },
     },
     {
       id: "nail-art",
@@ -95,6 +99,7 @@ export const siteConfig = {
       description: "Francesinha, brilho, cromado e detalhes delicados.",
       durationMin: 90 as number | null,
       priceFrom: 80 as number | null,
+      image: { src: "/images/servico-nail-art.webp", alt: "Mão com unhas longas em degradê rosa e desenho de flor branca, sobre fundo azul" },
     },
     {
       id: "manutencao",
@@ -102,6 +107,7 @@ export const siteConfig = {
       description: "Para manter suas unhas bonitas e saudáveis entre uma sessão e outra.",
       durationMin: 90 as number | null,
       priceFrom: 100 as number | null,
+      image: { src: "/images/servico-manutencao.webp", alt: "Duas mãos de pele lisa e hidratada se tocando, sobre fundo rosa claro" },
     },
   ] satisfies Service[],
   professionals: [

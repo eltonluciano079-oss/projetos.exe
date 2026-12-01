@@ -236,6 +236,20 @@ test.describe("Helena Chagas Nail Design", () => {
     await expect(d).toHaveJSProperty("open", false);
   });
 
+  test("serviços: cada um tem uma foto com alt e as linhas continuam alinhadas", async ({ page }) => {
+    await page.goto("/");
+    await reveal(page, "#servicos ul");
+    const items = page.locator("#servicos ul > li");
+    await expect(items).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      const img = items.nth(i).locator("img");
+      await expect(img).toHaveCount(1);
+      expect(((await img.getAttribute("alt")) ?? "").length).toBeGreaterThan(10);
+    }
+    const tops = await page.locator("#servicos a[data-service]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    if (page.viewportSize()!.width >= 1024) expect(new Set(tops).size).toBe(1);
+  });
+
   test("dados de demonstração em números, marcados como exemplo", async ({ page }) => {
     await page.goto("/");
     const serv = page.locator("#servicos");

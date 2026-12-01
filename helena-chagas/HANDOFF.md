@@ -47,3 +47,4 @@ Você é o agente **Picasso** (landing pages). Responda em português do Brasil,
 
 ## Escopo (definido pelo usuário)
 Site institucional, só para apresentação/exibição. O foco é o front-end perfeito. A Fase 2 (Supabase, Google Agenda, WhatsApp Cloud API, painel admin, módulo `scheduling`, deploy) está FORA do escopo, salvo pedido novo. O agendamento fica como demonstração visual.
+- `servico-esmaltacao.webp`: Pexels, foto 4662171; `servico-alongamento.webp`: Pexels, foto 30794447; `servico-nail-art.webp`: Pexels, foto 17471377; `servico-manutencao.webp`: Pexels, foto 9775263 (páginas em https://www.pexels.com/photo/<id>/; autores a confirmar). Recortes 4:5 com leve tom quente.
