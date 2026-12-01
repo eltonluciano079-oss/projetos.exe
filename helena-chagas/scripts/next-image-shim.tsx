@@ -19,7 +19,7 @@ export default function Image({ src, alt, fill, priority, loading, style, width,
       alt={alt}
       width={fill ? undefined : width}
       height={fill ? undefined : height}
-      loading={priority ? "eager" : loading}
+      loading="eager"
       decoding="async"
       style={s}
       {...rest}
