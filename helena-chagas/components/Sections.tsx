@@ -23,16 +23,16 @@ export function Studio() {
               className="object-cover"
             />
           </div>
-          {siteConfig.demo && <p className="mt-3 text-sm text-ink-soft">Imagem ilustrativa do ambiente.</p>}
+          {siteConfig.demo && <p className="mt-3 text-center text-sm text-ink-soft lg:text-left">Imagem ilustrativa do ambiente.</p>}
         </div>
         <div className="lg:col-span-5">
-          <h2 className="display-lg" data-reveal>
+          <h2 className="display-lg text-center lg:text-left" data-reveal>
             Conheça nosso studio.
           </h2>
-          <p className="mt-6 max-w-[44ch] text-ink-soft" data-reveal>
+          <p className="mx-auto mt-6 max-w-[44ch] text-center text-ink-soft lg:mx-0 lg:text-left" data-reveal>
             Um espaço pensado para você relaxar enquanto cuidamos de cada detalhe.
           </p>
-          <ul className="mt-8 space-y-4" data-stagger>
+          <ul className="mx-auto mt-8 w-fit max-w-full space-y-4 lg:mx-0" data-stagger>
             {FACTS.map((f) => (
               <li key={f} className="flex items-start gap-3">
                 <Check className="mt-1 h-5 w-5 shrink-0 text-copper-deep" />

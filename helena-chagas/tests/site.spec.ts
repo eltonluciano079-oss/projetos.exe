@@ -449,6 +449,32 @@ test.describe("Helena Chagas Nail Design", () => {
     }
   });
 
+  test("studio: no celular título, texto, lista e legenda no mesmo eixo; desktop à esquerda", async ({ page }, info) => {
+    await page.goto("/");
+    const m = await page.locator("#studio").evaluate((s) => {
+      const text = (el: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const r = range.getBoundingClientRect();
+        return { c: r.left + r.width / 2, l: r.left };
+      };
+      const box = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return { c: r.left + r.width / 2, l: r.left };
+      };
+      const h = s.querySelector("h2")!;
+      const p = h.nextElementSibling!;
+      const ul = s.querySelector("ul")!;
+      const cap = [...s.querySelectorAll("p")].find((x) => x.textContent?.includes("ilustrativa"))!;
+      return { h: text(h), p: text(p), ul: box(ul), cap: text(cap), vw: document.documentElement.clientWidth };
+    });
+    if (info.project.name === "mobile-390") {
+      for (const k of ["h", "p", "ul", "cap"] as const) expect(Math.abs(m[k].c - m.vw / 2), k).toBeLessThanOrEqual(3);
+    } else {
+      expect(Math.abs(m.h.l - m.p.l)).toBeLessThanOrEqual(1);
+    }
+  });
+
   test("desktop: botão do Contato continua à esquerda", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-1440");
     await page.goto("/");
