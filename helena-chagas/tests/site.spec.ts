@@ -495,6 +495,31 @@ test.describe("Helena Chagas Nail Design", () => {
     expect(ratio, "contraste do título").toBeGreaterThanOrEqual(4.5);
   });
 
+  test("hero: nada invade a margem esquerda em larguras de tablet (768 a 1023)", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop-1440");
+    for (const w of [768, 900, 1023]) {
+      await page.setViewportSize({ width: w, height: 1024 });
+      await page.goto("/");
+      const gutter = await page.locator("#topo .wrap").evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+      const out = await page.locator("#topo svg.sprig").evaluateAll((els) =>
+        els.filter((e) => getComputedStyle(e).display !== "none").map((e) => Math.round(e.getBoundingClientRect().left)),
+      );
+      for (const left of out) expect(left, `ramo a ${w}px`).toBeGreaterThanOrEqual(gutter);
+    }
+  });
+
+  test("FAQ: a pergunta responde ao mouse (cor muda no hover)", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop-1440");
+    await page.goto("/");
+    const q = page.locator("#duvidas summary span").first();
+    await q.scrollIntoViewIfNeeded();
+    const before = await q.evaluate((e) => getComputedStyle(e).color);
+    await page.locator("#duvidas summary").first().hover();
+    await page.waitForTimeout(700);
+    const after = await q.evaluate((e) => getComputedStyle(e).color);
+    expect(after).not.toBe(before);
+  });
+
   test("desktop: botão do Contato continua à esquerda", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-1440");
     await page.goto("/");

@@ -107,8 +107,8 @@ export function Faq() {
         <div className="lg:col-span-7" data-reveal>
           {siteConfig.faq.map((f) => (
             <details key={f.q} className="group border-b border-brown/25 first:border-t">
-              <summary className="flex min-h-16 items-center justify-between gap-6 py-4">
-                <span className="font-display text-[1.5rem] leading-snug sm:text-[1.75rem]">{f.q}</span>
+              <summary className="group/q flex min-h-16 items-center justify-between gap-6 py-4">
+                <span className="font-display text-[1.5rem] leading-snug transition-colors duration-300 group-hover/q:text-copper-deep sm:text-[1.75rem]">{f.q}</span>
                 <Plus className="faq-icon h-5 w-5 shrink-0 text-copper-deep transition-transform duration-300" />
               </summary>
               <p className="max-w-[56ch] pb-6 text-ink-soft">{f.a}</p>

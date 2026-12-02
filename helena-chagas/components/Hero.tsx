@@ -34,7 +34,7 @@ export default function Hero() {
           </div>
 
           <div className="rise relative order-1 lg:order-2 lg:col-span-6" style={{ ["--d" as string]: "0.1s" }}>
-            <Sprig className="pointer-events-none absolute -left-6 -top-8 hidden h-24 w-48 -rotate-12 text-copper/70 md:block" />
+            <Sprig className="pointer-events-none absolute -left-6 -top-8 hidden h-24 w-48 -rotate-12 text-copper/70 lg:block" />
             <div className="rounded-[28px] bg-blush p-3 md:p-4">
               <div className="relative aspect-[5/4] overflow-hidden rounded-[20px] md:aspect-[4/4.2]">
                 <Image
