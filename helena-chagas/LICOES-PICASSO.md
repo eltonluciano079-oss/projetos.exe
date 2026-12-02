@@ -51,3 +51,7 @@ Cópia de segurança da memória do agente em `/root/.claude/agents/picasso.md`,
 34. **Revelação ao rolar:** `IntersectionObserver`; `ScrollTrigger` só em parallax/ramo.
 35. **Captura de página inteira:** forçar `.rise` e `[data-reveal]` visíveis e rolar devagar antes de fotografar; senão as imagens `lazy` saem em branco.
 36. **Next 16 tem mudanças de API:** ler `node_modules/next/dist/docs/` antes de tocar em APIs do Next.
+
+### F. Voz do vídeo (pedido do usuário, 02/12/2026)
+37. **Voz escolhida pelo usuário: Marianne (id 1347, pt-BR, "doce, calma e clara").** Usar como padrão nos próximos vídeos desta marca, salvo pedido novo.
+38. **Travada leve no começo do áudio (feedback do usuário).** Causa provável (hipótese, não medida): início abrupto da fala sem respiro, corte seco no `adelay`/mixagem ou silêncio inicial irregular da síntese. Correções para aplicar sempre: (a) primeiro bloco com `gapS` ≈ 0,4 s de respiro antes da fala; (b) primeiro bloco começa por palavra curta e natural, nunca por termo longo ou nome próprio; (c) na pós-produção, `silenceremove` no início e `afade=t=in:d=0.06` na voz antes de `adelay`; (d) conferir os primeiros 0,5 s com `ffmpeg astats` (sem salto de amplitude no primeiro amostra) e pedir ao usuário que ouça só o começo antes de chamar de final.
