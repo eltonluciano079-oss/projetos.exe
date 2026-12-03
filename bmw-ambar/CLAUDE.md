@@ -1,6 +1,6 @@
-# CLAUDE.md — BMW Ámbar
+# CLAUDE.md — Âmbar Moto
 
-Site cinematográfico, em **espanhol**, para uma moto **fictícia** chamada "BMW Ámbar". Este arquivo existe para nenhuma sessão futura perder o contexto. Instruções do usuário valem mais que qualquer skill.
+Site cinematográfico, em **português do Brasil**, para uma moto **fictícia** chamada "Âmbar Moto" (antes "BMW Ámbar"; renomeada para não usar marca real; nomes de arquivo bmw-* mantidos). Este arquivo existe para nenhuma sessão futura perder o contexto. Instruções do usuário valem mais que qualquer skill.
 
 ## Stack e pasta
 - HTML, CSS e JS puros. Sem framework, sem build, sem dependência npm.
@@ -35,17 +35,17 @@ Nenhuma outra cor de destaque. Sem roxo, sem azul, sem gradiente neon.
 - Preferir fontes locais (`assets/fonts/*.woff2`) para o zip funcionar offline; se não der, `<link>` do Google Fonts.
 
 ## Copy
-- Espanhol neutro, frases curtas, sentido de campanha: sair da cidade ao amanhecer, seguir um caminho sem tudo planejado.
+- Português do Brasil, frases curtas, sentido de campanha: sair da cidade ao amanhecer, seguir um caminho sem tudo planejado.
 - Ligar hero, recorrido e encerramento numa só história.
 - Sem eyebrows, sem chips decorativos, sem numeração decorativa, sem traço longo (—) no texto gerado, sem palavras vazias ("seamless", "elevate").
-- Titular do hero em 2 linhas equilibradas: "Sal antes" / "que el ruido". CTA: "Seguir el camino" (fundo âmbar, texto escuro).
-- Pausa editorial: "La ciudad duerme" / "Tú eliges el camino" (2ª linha em âmbar), fundo liso, sem imagem nem vídeo.
+- Titular do hero em 2 linhas equilibradas: "Saia antes" / "que o barulho". CTA: "Seguir o caminho" (fundo âmbar, texto escuro).
+- Pausa editorial: "A cidade dorme" / "Você escolhe o caminho" (2ª linha em âmbar), fundo liso, sem imagem nem vídeo.
 
 ## Movimento e acessibilidade
 - Animar só `transform`, `opacity` e `clip-path`. Nunca `transition: all`. Easing `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Respeitar `prefers-reduced-motion` (vídeo pausado, scroll sem animação, frame estático).
 - Vídeo em loop: mudo, `playsinline`, `aria-hidden`, botão de pausa com alvo de 44px, só toca quando visível.
-- Foco visível, contraste AA, HTML semântico, `lang="es"`.
+- Foco visível, contraste AA, HTML semântico, `lang="pt-BR"`.
 
 ## Ordem das seções
 1. Hero (`bmw-portada-loop.mp4`, título à esquerda, moto à direita)

@@ -15,7 +15,7 @@
     const setLabel = () => {
       const paused = userPaused;
       pauseBtn.setAttribute("aria-pressed", String(paused));
-      pauseBtn.setAttribute("aria-label", paused ? "Reanudar el video de fondo" : "Pausar el video de fondo");
+      pauseBtn.setAttribute("aria-label", paused ? "Retomar o vídeo de fundo" : "Pausar o vídeo de fundo");
     };
     const sync = () => {
       if (userPaused || !visible) {
