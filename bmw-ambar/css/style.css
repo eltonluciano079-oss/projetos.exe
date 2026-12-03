@@ -124,11 +124,11 @@ ul { padding: 0; list-style: none; }
   inset: 0;
   z-index: -2;
 }
-.hero__media img {
+.hero__media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% 55%;
+  object-position: 45% 55%;
 }
 .hero__scrim {
   position: absolute;
@@ -177,6 +177,30 @@ ul { padding: 0; list-style: none; }
 .btn:hover { background: var(--amber-hi); transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 
+.hero__pause {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.5rem;
+  z-index: 5;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--bone);
+  background: rgba(11, 10, 9, 0.5);
+  border: 1px solid rgba(241, 235, 227, 0.28);
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+.hero__pause:hover { background: rgba(11, 10, 9, 0.8); border-color: var(--amber); color: var(--amber-hi); }
+.hero__pause .icon-play { display: none; }
+.hero__pause[aria-pressed="true"] .icon-play { display: block; }
+.hero__pause[aria-pressed="true"] .icon-pause { display: none; }
+
 /* Entrada del hero */
 @keyframes rise {
   from { opacity: 0; transform: translateY(1.25rem); }
@@ -186,7 +210,7 @@ ul { padding: 0; list-style: none; }
   from { transform: scale(1.06); }
   to { transform: scale(1); }
 }
-.hero__media img { animation: settle 2400ms var(--ease) both; }
+.hero__media video { animation: settle 2400ms var(--ease) both; }
 .hero__title .line { animation: rise 900ms var(--ease) both; }
 .hero__title .line:nth-child(2) { animation-delay: 140ms; }
 .hero__lead { animation: rise 900ms var(--ease) 320ms both; }
@@ -274,7 +298,7 @@ ul { padding: 0; list-style: none; }
 }
 
 @media (max-width: 79.9375rem) {
-  .hero__media img { object-position: 64% 55%; }
+  .hero__media video { object-position: 38% 55%; }
   .hero__lead { max-width: min(28rem, 34vw); }
 }
 
@@ -289,9 +313,9 @@ ul { padding: 0; list-style: none; }
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 32%);
     mask-image: linear-gradient(180deg, transparent 0, #000 32%);
   }
-  .hero__media img {
+  .hero__media video {
     position: absolute;
-    left: -50vw;
+    left: -46vw;
     width: 160vw;
     max-width: none;
     height: 100%;
@@ -316,7 +340,7 @@ ul { padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__media img,
+  .hero__media video,
   .hero__title .line,
   .hero__lead,
   .btn.btn { animation: none; }

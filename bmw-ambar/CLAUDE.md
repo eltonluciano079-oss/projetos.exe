@@ -60,6 +60,9 @@ Nenhuma outra cor de destaque. Sem roxo, sem azul, sem gradiente neon.
 `bmw-portada-loop.mp4` · `bmw-estudio.jpg` · `bmw-detalle-motor.jpg` · `bmw-detalle-tanque.jpg` · `bmw-recorrido-continuo.mp4` · `bmw-materiales.jpg` · `bmw-conductor.jpg` · `bmw-camino.jpg`
 Frames do recorrido: `assets/frames/` (~240, WebP).
 
+## Hero atual
+`assets/bmw-portada-loop.mp4` é provisório: o vídeo de referência (864x480, 8 s) sem áudio, em vai-e-volta (ping-pong, 382 quadros) para o loop não saltar. `assets/bmw-portada-poster.jpg` é o 1º quadro. Quando o vídeo final do Flow chegar, substituir os dois mantendo os nomes.
+
 ## Referências (`ref/`, NÃO entram no zip)
 `ref-lateral.webp` (1672x941), `ref-frente.webp` (1536x1024), `ref-traseira.webp` (1672x941), `ref-video.mp4` (864x480, 8 s, só referência de movimento). Enquanto os assets finais não existirem, a V1 usa `ref-lateral.webp` como hero.
 
